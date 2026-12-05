@@ -61,3 +61,9 @@ cp data/*.csv data/README.md $P/data/ && mkdir -p $P/data/pilot && cp data/pilot
 cp generate_data.py train_models.py validate_referrals.py robustness.py model_report.txt requirements.txt $P/source/ && cp data/*.json $P/data/
 (cd dist && zip -qr UC09_Dealer_Receivables.zip UC09_Dealer_Receivables) && echo "   dist/UC09_Dealer_Receivables.zip ($(du -h dist/UC09_Dealer_Receivables.zip | cut -f1))"
 echo "done → open Dealer_Receivables_Watch.html"
+# focused phase 2 hand-in: exactly what the brief asks for, extras clearly separated
+H=dist/UC09_Phase2_Ada_Acar; rm -rf $H $H.zip; mkdir -p $H/data/pilot $H/extras
+cp Dealer_Receivables_Watch.html note/Model_Note_UC09.pdf generate_data.py train_models.py robustness.py validate_referrals.py requirements.txt model_report.txt $H/
+cp note/phase2_handin_README.md $H/README.md && cp data/*.csv data/*.json data/README.md $H/data/ && cp data/pilot/*.csv $H/data/pilot/
+cp note/Action_Note_UC09.pdf note/Note_UC09_Dealer_Receivables.pdf $H/extras/
+(cd dist && zip -qr UC09_Phase2_Ada_Acar.zip UC09_Phase2_Ada_Acar) && echo "   $H.zip ($(du -h $H.zip | cut -f1)): send this one"
