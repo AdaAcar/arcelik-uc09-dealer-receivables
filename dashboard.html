@@ -215,6 +215,41 @@ th .help { width: 16px; height: 16px; margin-left: 6px; font-size: 10px; vertica
 #tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--surface); font-size: var(--fs-s); line-height: 1.5; padding: 8px 12px; white-space: pre-line; max-width: 300px; opacity: 0; transition: opacity .08s; font-variant-numeric: tabular-nums; }
 #tip.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #tip { transition: none; } }
+
+/* first-visit invitation to the tour */
+#welcome { position: fixed; right: 24px; bottom: 24px; z-index: 40; width: min(340px, calc(100vw - 32px)); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line-2); border-left: 4px solid var(--brand); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); padding: 18px 44px 18px 20px; display: grid; gap: 6px;
+  animation: welcome-in .25s ease-out; }
+#welcome[hidden] { display: none; }
+#welcome h3 { font-size: var(--fs-m); }
+#welcome p { color: var(--ink-2); font-size: var(--fs-s); }
+#welcome .row { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+#welcome .x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+#welcome .x:hover { color: var(--ink); }
+@keyframes welcome-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #welcome { animation: none; } }
+@media (max-width: 600px) { #welcome { right: 16px; bottom: 16px; } }
+
+/* phase 2: model score, segments */
+.usebar .mk { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+.in90 { color: var(--crit-ink); font-size: var(--fs-s); white-space: nowrap; }
+.segtag { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.segtag i { width: 10px; height: 10px; flex: none; }
+.segs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 1100px) { .segs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .segs { grid-template-columns: minmax(0, 1fr); } }
+.segcard { background: var(--surface); border: 1px solid var(--card-line); border-top: 4px solid var(--sc); box-shadow: var(--shadow); padding: 20px 24px 22px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.segcard h3 { font-size: var(--fs-l); }
+.segcard .v { font-size: var(--fs-xl); font-weight: 600; line-height: 1.15; }
+.segcard .v small { font-size: var(--fs-b); font-weight: 400; color: var(--muted); }
+.segcard .d { font-size: var(--fs-s); color: var(--ink-2); }
+.segcard .act { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; }
+.segcard .act span { display: block; font-size: var(--fs-xs); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.segcard .linkbtn { justify-self: start; padding: 0; font-size: var(--fs-s); }
+.costin { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; }
+.costin input { background: var(--field); border: 1px solid var(--line-2); border-bottom-color: var(--field-line); padding: 7px 10px; width: 130px; font-size: var(--fs-b); }
+.cm td, .cm th { text-align: right; } .cm td:first-child, .cm th:first-child { text-align: left; }
+.cm td.hit { color: var(--good-ink); } .cm td.err { color: var(--crit-ink); }
 </style>
 
 <header class="wrap">
@@ -241,8 +276,11 @@ th .help { width: 16px; height: 16px; margin-left: 6px; font-size: 10px; vertica
     <button role="tab" data-page="drivers" id="tab-drivers">Drivers</button>
     <button role="tab" data-page="flags" id="tab-flags">Flags</button>
     <button role="tab" data-page="exposure" id="tab-exposure">Exposure</button>
+    <button role="tab" data-page="segments" id="tab-segments">Segments</button>
     <button role="tab" data-page="dealers" id="tab-dealers">Dealers</button>
     <button role="tab" data-page="dealer" id="tab-dealer">Dealer detail</button>
+    <button role="tab" data-page="model" id="tab-model">Model</button>
+    <button role="tab" data-page="actions" id="tab-actions">Actions</button>
     <button role="tab" data-page="guide" id="tab-guide">Appendix</button>
   </nav>
 </header>
@@ -260,6 +298,12 @@ th .help { width: 16px; height: 16px; margin-left: 6px; font-size: 10px; vertica
 
 <main class="wrap" id="main"></main>
 <div id="tip" role="tooltip"></div>
+<div id="welcome" role="dialog" aria-labelledby="welcome-title" aria-describedby="welcome-text" hidden>
+  <h3 id="welcome-title">New here? 👋</h3>
+  <p id="welcome-text">Take the two-minute tour: what each page answers and where to click.</p>
+  <div class="row"><button class="tbtn" type="button" id="welcome-go">Take the tour</button><button class="linkbtn" type="button" id="welcome-no">Not now</button></div>
+  <button class="x" type="button" id="welcome-x" aria-label="Close">×</button>
+</div>
 <div id="tour-block" hidden></div>
 <div id="tour-spot" hidden></div>
 <div id="tour" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-text" hidden>
@@ -275,6 +319,7 @@ th .help { width: 16px; height: 16px; margin-left: 6px; font-size: 10px; vertica
 </div>
 
 <script src="data.js"></script>
+<script src="model.js"></script>
 <script>
 (() => {
 const D = window.DATA, S = D.series, M = D.months.length;
@@ -324,8 +369,36 @@ const FL = D.dealers.map((_, i) => Array.from({ length: M }, (_, t) => {
   return { rising, limit, aged, n, any: n > 0, sev: n >= 2 ? 2 : n };
 }));
 
+// ---------- phase 2 models (model.js, written by train_models.py) ----------
+const MD = window.MODEL;
+const cost = { miss: MD.cost.miss, fa: MD.cost.false };
+const thr = () => cost.fa / (cost.fa + cost.miss);          // act when chance × cost of a miss > (1 − chance) × cost of a false alarm
+const risk = (i, t) => MD.risk[i][t];                      // null: no score (under 3 months of history) · −1: already 90+ · else chance
+const in90 = (i, t) => risk(i, t) === -1;
+const hiRisk = (i, t) => { const r = risk(i, t); return r != null && r >= thr(); };
+const riskKey = (i, t) => { const r = risk(i, t); return r == null ? -2 : r === -1 ? 1.5 : r; };
+const SEGS = MD.seg.segs, segOf = i => MD.seg.of[i];
+const SEGCOL = { "Pays on time": "--good", "Steady late payers": "--warn", "Slipping": "--crit", "Chronic arrears": "--b3" };
+const FEAT = MD.features.map(x => x.f);
+const sgn = (v, s) => `${v >= 0 ? "+" : "−"}${s(Math.abs(v))}`;
+const FFMT = {
+  limit_use: v => pct(v), limit_use_chg3: v => sgn(v, a => `${Math.round(a * 100)} pp`), dso_chg3: v => sgn(v, a => `${Math.round(a)} days`),
+  share_31_90: v => pct(v, 1), share_61_90: v => pct(v, 1), had_90p_6m: v => v ? "yes" : "no", sales_chg3: v => sgn(v, a => pct(a)),
+  orders_blocked_share: v => pct(v), collateral_cover: v => pct(v), pay_late_3m: v => `${Math.round(v)} days`,
+  pay_late_chg: v => sgn(v, a => `${Math.round(a)} days`), partial_share_6m: v => pct(v),
+};
+const REASON = {
+  limit_use: v => `Uses ${pct(v)} of its credit limit`, limit_use_chg3: v => `Limit use up ${Math.round(v * 100)} pp in 3 months`,
+  dso_chg3: v => `DSO up ${Math.round(v)} days in 3 months`, share_31_90: v => `${pct(v)} of the balance is 31–90 days overdue`,
+  share_61_90: v => `${pct(v, 1)} of the balance is 61–90 days overdue, one step from 90+`, had_90p_6m: () => "Was 90+ days overdue in the last 6 months",
+  sales_chg3: v => `Orders ${v >= 0 ? "up" : "down"} ${pct(Math.abs(v))} in 3 months`, orders_blocked_share: v => `${pct(v)} of this month's orders were blocked`,
+  collateral_cover: v => `Collateral covers only ${pct(v)} of the balance`, pay_late_3m: v => `Pays ${Math.round(v)} days after the due date on average`,
+  pay_late_chg: v => `Pays ${Math.round(v)} days later than in the 3 months before`, partial_share_6m: v => `${pct(v)} of payments come in parts`,
+};
+const addM = (t, k) => { const [y, m] = D.months[t].split("-").map(Number), z = y * 12 + m - 1 + k; return `${MON[z % 12]} ${Math.floor(z / 12)}`; };
+
 // ---------- state & filters ----------
-const st = { t: M - 1, region: "", brand: "", tier: "", terms: "", page: "overview", dealer: null, q: "", chip: "all", sort: { k: "sev", dir: -1 }, cmp: 3 };
+const st = { t: M - 1, region: "", brand: "", tier: "", terms: "", page: "overview", dealer: null, q: "", chip: "all", segF: "", sort: { k: "sev", dir: -1 }, cmp: 3 };
 const uniq = k => [...new Set(D.dealers.map(d => d[k]))];
 const REGIONS = uniq("region");
 const fill = (id, opts, all) => {
@@ -622,6 +695,23 @@ const pill = s => s === 2 ? `<span class="pill act">Act</span>` : s === 1 ? `<sp
 const chips = (f, u) => `<span class="chips">${f.rising ? `<span class="chip c">Overdue rising</span>` : ""}${f.limit ? `<span class="chip${u > 1 ? " c" : ""}">Limit over 90%</span>` : ""}${f.aged ? `<span class="chip">90+ over 10%</span>` : ""}</span>`;
 const useBar = u => `<div class="usebar"><div class="tr"><div class="fl ${u > 1 ? "c" : u > TH.use ? "w" : ""}" style="width:${Math.min(100, u * 100)}%"></div></div><span>${pct(u)}</span></div>`;
 const zero = v => v > 0 ? fmtM(v) : `<span class="zero">–</span>`;
+const segTagN = n => `<span class="segtag"><i style="background:var(${SEGCOL[n]})"></i>${esc(n)}</span>`;
+const segTag = i => segTagN(segOf(i));
+const riskCell = (i, t) => {
+  const r = risk(i, t);
+  if (r == null) return `<span class="zero">–</span>`;
+  if (r === -1) return `<span class="in90">Already 90+</span>`;
+  return `<div class="usebar"><div class="tr"><div class="fl ${r >= thr() ? "c" : ""}" style="width:${Math.max(1, r * 100)}%"></div><div class="mk" style="left:${thr() * 100}%"></div></div><span>${pct(r)}</span></div>`;
+};
+const riskHelp = () => `Model's chance that the dealer goes 90+ days overdue (more than 2% of its balance over 90 days past due) within the next 3 months. Red at or above the ${pct(thr())} threshold, which is set from the cost of a bad debt against lost sales (Model page). Already 90+: no forecast needed.`;
+const recOf = (i, t) => MD.act.rec[i][t];          // null: no debt over 30 days overdue · [best, chance of 90+ under each action ×4, expected saving]
+const actHelp = "Action with the lowest expected cost for this dealer, from the collections pilot model (Actions page): chance of 90+ at the quarter end with no action → with the action, and the expected saving. Only for dealers with debt more than 30 days overdue.";
+const actCell = (i, t) => {
+  const r = recOf(i, t);
+  if (!r) return `<span class="zero">–</span>`;
+  return r[0] ? `${esc(MD.act.labels[r[0]])}<div class="meta">90+ ${pct(r[1])} → ${pct(r[1 + r[0]])} · saves ${fmtM(r[5])}</div>` : `No action<div class="meta">nothing pays yet</div>`;
+};
+const expLoss = (i, t) => { const r = risk(i, t); return r == null ? 0 : (r === -1 ? 1 : r) * unsec(i, t); };
 // delta text: kind rel | pp | abs ; bad = +1 (up is bad), -1 (down is bad), 0 neutral
 function delta(cur, prev, { kind = "rel", bad = 1, unit = "", dp = 1, vs } = {}) {
   if (prev == null || !isFinite(prev) || (kind === "rel" && !prev)) return "";
@@ -677,6 +767,10 @@ function pageOverview() {
     FI.length ? `${FI.length} of ${I.length} dealers are flagged and ${a.act} need action. ${fmtM(fUns)} of their ${fmtM(fOut)} balance (${pct(fOut ? fUns / fOut : 0)}) is not covered by collateral.`
       : `No dealer in this selection trips a warning rule.`,
   ];
+  const HI = I.filter(i => hiRisk(i, t)), HInew = HI.filter(i => !FL[i][t].any), N90 = I.filter(i => in90(i, t));
+  msgs.push(t < 3 ? "Model scores start in Feb 2025, once dealers have 3 months of history."
+    : HI.length ? `The model expects ${pl(HI.length, "more dealer", "more dealers")} to go 90+ days overdue by ${addM(t, 3)}${HInew.length ? `; ${HInew.length} of them trip no warning rule yet` : ""}. ${N90.length} ${N90.length === 1 ? "is" : "are"} 90+ already.`
+    : `The model expects no further dealer to go 90+ days overdue by ${addM(t, 3)}. ${N90.length} ${N90.length === 1 ? "is" : "are"} 90+ already.`);
 
   const kp = [
     { k: "Overdue share of receivables", h: "Overdue ÷ receivables at month-end. Overdue is any balance past its due date (invoice date + payment terms). Red arrow: worse than last month.", v: pct(a.odPct, 1), d: `${fmtM(a.od)} of ${fmtM(a.out)} · ${delta(a.odPct, p?.odPct, { kind: "pp", vs: prevLbl })}`, sp: last12(s => s.odPct) },
@@ -687,7 +781,8 @@ function pageOverview() {
     { k: "Orders blocked this month", h: "Order value held back this month because the dealer was at or over its credit limit.", v: fmtM(a.blocked), d: `Sales held back by credit control · ${delta(a.blocked, p?.blocked, { vs: prevLbl })}`, sp: last12(s => s.blocked) },
   ];
 
-  const watch = I.filter(i => FL[i][t].any).sort((x, y) => FL[y][t].sev - FL[x][t].sev || od(y, t) - od(x, t));
+  // rule flags, model risk at or above the threshold, or already 90+; ranked by bad debt at stake = chance × balance not covered
+  const watch = I.filter(i => FL[i][t].any || hiRisk(i, t) || in90(i, t)).sort((x, y) => expLoss(y, t) - expLoss(x, t) || riskKey(y, t) - riskKey(x, t) || od(y, t) - od(x, t));
   const regs = REGIONS.map(r => { const R = I.filter(i => D.dealers[i].region === r); return [r, R.length ? agg(R, t) : null]; }).filter(x => x[1]).sort((x, y) => y[1].od - x[1].od);
   const worstReg = [...regs].sort((x, y) => y[1].odPct - x[1].odPct)[0];
   const tY = Math.max(0, t - 12);
@@ -695,23 +790,25 @@ function pageOverview() {
   main.innerHTML = `<section class="page">
     ${phead("How healthy are dealer receivables, and who needs a call first?",
       `figures are month-end balances for ${esc(scope())} as of ${mLabel(t, true)}. Arrows compare with the previous month; red means worse, green means better.`)}
-    <p class="firsttime">First time here? <button class="linkbtn" type="button" data-tour>Take the one-minute tour</button> or <button class="linkbtn" type="button" data-nav="guide">open the Appendix</button>.</p>
+    <p class="firsttime">First time here? <button class="linkbtn" type="button" data-tour>Take the two-minute tour</button> or <button class="linkbtn" type="button" data-nav="guide">open the Appendix</button>.</p>
     <div class="card" id="t-messages"><h3>Key messages for ${mLabel(t, true)}</h3><ul class="messages">${msgs.map(m => `<li>${esc(m)}</li>`).join("")}</ul></div>
     <p class="section-label">Headline measures</p>
     <div class="kpis" id="t-kpis">${kp.map(kpi).join("")}</div>
     <p class="section-label">Action list</p>
     <div class="card" id="t-actions">
-      <h3>${watch.length ? `${pl(watch.length, "dealer needs", "dealers need")} follow-up, ${a.act} urgently` : "No dealer needs follow-up"}${help(`Flagged dealers, most flags first, then largest overdue. Owner, next step and promise to pay come from the collections log${t !== actionAsOf ? ` (current status, ${mLabel(actionAsOf, true)})` : ""}. Click a row to open the dealer.`)}</h3>
-      <div class="body">${watch.length ? `<div class="tbl-wrap"><table><thead><tr><th class="r">#</th><th>Dealer</th><th>Status${help("Act: two or more warning rules tripped. Watch: one.")}</th><th class="r">Overdue</th><th>Limit use${help("Balance ÷ credit limit. Amber above 90%, red above 100%.")}</th>${logOn() ? `<th>Next step${help("Next collection action, with its owner and status, from the collections log.")}</th><th>Promise to pay${help("Date and amount the dealer committed to pay, from the collections log.")}</th>` : ""}</tr></thead><tbody>
+      <h3>${watch.length ? `${pl(watch.length, "dealer needs", "dealers need")} follow-up: ${HI.length} at high risk of 90+, ${N90.length} already 90+` : "No dealer needs follow-up"}${help(`Dealers that trip a warning rule, score at or above the model threshold, or are already 90+ days overdue. Ranked by bad debt at stake: chance of going 90+ × balance not covered by collateral. Owner, next step and promise to pay come from the collections log${t !== actionAsOf ? ` (current status, ${mLabel(actionAsOf, true)})` : ""}. Click a row to open the dealer.`)}</h3>
+      <div class="body">${watch.length ? `<div class="tbl-wrap"><table><thead><tr><th class="r">#</th><th>Dealer</th><th>Rule${help("Phase 1 warning rules. Act: two or more tripped. Watch: one.")}</th><th>Chance of 90+${help(riskHelp())}</th><th>Best action${help(actHelp)}</th><th class="r">Overdue</th><th>Limit use${help("Balance ÷ credit limit. Amber above 90%, red above 100%.")}</th>${logOn() ? `<th>Next step${help("Next collection action, with its owner and status, from the collections log.")}</th><th>Promise to pay${help("Date and amount the dealer committed to pay, from the collections log.")}</th>` : ""}</tr></thead><tbody>
         ${watch.slice(0, 10).map((i, r) => { const d = D.dealers[i], f = FL[i][t], ac = act(i);
           return `<tr class="go" data-i="${i}" tabindex="0"><td class="r">${r + 1}</td>
-          <td><div>${esc(d.dealer_name)}</div><div class="meta">${esc(d.city)} · ${esc(d.region)} · ${d.brand}</div></td>
+          <td><div>${esc(d.dealer_name)}</div><div class="meta">${esc(d.city)} · ${esc(segOf(i))}</div></td>
           <td><div class="statuscell">${pill(f.sev)}${chips(f, use(i, t))}</div></td>
+          <td>${riskCell(i, t)}</td>
+          <td>${actCell(i, t)}</td>
           <td class="r">${fmtM(od(i, t))}<div class="meta">${pct(out(i, t) ? od(i, t) / out(i, t) : 0)} of balance</div></td>
           <td>${useBar(use(i, t))}</td>
           ${logOn() ? `<td>${ac ? `${esc(ac.step)}<div class="meta">${esc(ac.owner)} · ${esc(ac.status)}</div>` : `<span class="zero">–</span>`}</td>
           <td>${ac && ac.ptp ? `${dayStr(ac.ptp)}<div class="meta">${fmtM(ac.ptpAmt)}</div>` : `<span class="zero">–</span>`}</td>` : ""}</tr>`; }).join("")}
-        </tbody></table></div>${logOn() ? "" : `<p class="note" style="margin-top:16px">Owner, next step and promise to pay come from the collections log, which covers ${mLabel(actionAsOf, true)} only.</p>`}${watch.length > 10 ? `<p class="note" style="margin-top:16px">${watch.length - 10} more on the <a class="inline-link" data-nav="dealers" data-chip="flagged">Dealers page</a>.</p>` : ""}` : ""}</div>
+        </tbody></table></div>${logOn() ? "" : `<p class="note" style="margin-top:16px">Owner, next step and promise to pay come from the collections log, which covers ${mLabel(actionAsOf, true)} only.</p>`}${watch.length > 10 ? `<p class="note" style="margin-top:16px">${watch.length - 10} more on the <a class="inline-link" data-nav="dealers" data-chip="follow">Dealers page</a>.</p>` : ""}` : ""}</div>
     </div>
     <p class="section-label">Trend and breakdown</p>
     <div class="grid2">
@@ -824,6 +921,10 @@ function pageFlags() {
   const lift = bt && anyRow.rate != null && bt.base.rate ? anyRow.rate / bt.base.rate : null;
   const nLim = I.filter(i => FL[i][t].limit).length;
   const top = I.map(i => [i, use(i, t)]).sort((x, y) => y[1] - x[1]).slice(0, 15);
+  const sc = I.filter(i => risk(i, t) != null);
+  const cell = (rf, m) => sc.filter(i => FL[i][t].any === rf && (m === "in90" ? in90(i, t) : !in90(i, t) && hiRisk(i, t) === m));
+  const xt = [true, false].map(rf => ({ rf, hi: cell(rf, true), lo: cell(rf, false), n90: cell(rf, "in90") }));
+  const modelOnly = xt[1].hi.sort((x, y) => risk(y, t) - risk(x, t)), both = xt[0].hi.length;
   const btTitle = !bt ? "The back-test needs six months of history"
     : lift ? `Flagged dealers were ${lift.toFixed(1)} times as likely to end up 90+ days late`
     : anyRow.rate != null ? `${pct(anyRow.rate)} of dealers flagged in ${mLabel(bt.t0, true)} are now over 10% 90+ days late, against ${pct(bt.base.rate || 0)} of the rest`
@@ -836,6 +937,17 @@ function pageFlags() {
       <h3>${pl(hist[t].neu, "dealer", "dealers")} newly flagged in ${mLabel(t, true)}, ${hist[t].clr} cleared, ${hist[t].cont} still flagged${help(`Flagged dealers per month. Grey: still flagged from last month. Red: newly flagged. Green, below the line: cleared this month.`)}</h3>
       <div class="body"><div class="chart" id="c-hist"></div></div>
       ${legend([["", "Still flagged", "--secured"], ["", "Newly flagged", "--crit"], ["", "Cleared", "--good"]])}
+    </div>
+    <div class="card" id="t-rulemodel">
+      <h3>${t < 3 ? "Model scores start in Feb 2025" : `Rules and model agree on ${pl(both, "dealer", "dealers")} at risk; the model adds ${modelOnly.length} the rules miss`}${help(`Dealers by phase 1 rule status and model risk, ${mLabel(t, true)}. High risk: chance of going 90+ within 3 months at or above ${pct(thr())}. The Model page shows that the model beats the rules on months it never saw.`)}</h3>
+      ${t < 3 ? "" : `<div class="body grid2" style="align-items:start">
+        <div class="tbl-wrap"><table class="cm"><thead><tr><th></th><th>Model: high risk</th><th>Model: low risk</th><th>Already 90+</th></tr></thead><tbody>
+          ${xt.map(r => `<tr><td>${r.rf ? "Rule: any flag" : "Rule: no flag"}</td><td>${r.hi.length}</td><td>${r.lo.length}</td><td>${r.n90.length}</td></tr>`).join("")}
+        </tbody></table></div>
+        <div>${modelOnly.length ? `<p class="note" style="margin-bottom:8px">High risk, no rule tripped yet</p><div class="tbl-wrap"><table><tbody>
+          ${modelOnly.slice(0, 6).map(i => `<tr class="go" data-i="${i}" tabindex="0"><td>${esc(D.dealers[i].dealer_name)}<div class="meta">${esc(D.dealers[i].city)} · ${esc(segOf(i))}</div></td><td>${riskCell(i, t)}</td></tr>`).join("")}
+        </tbody></table></div>` : `<p class="note">Every dealer the model rates high risk also trips a rule.</p>`}</div>
+      </div>`}
     </div>
     <div class="grid2">
       <div class="card">
@@ -854,6 +966,7 @@ function pageFlags() {
         <div>Status</div><div>Act: two or more flags. Watch: one flag. OK: none.</div>
       </div></div></div>
   </section>`;
+  bindRows();
   const draw = () => {
     flagHist(document.getElementById("c-hist"), { data: hist, hi: t });
     useRank(document.getElementById("c-use"), {
@@ -928,35 +1041,38 @@ function pageDealers() {
     const d = D.dealers[i], f = FL[i][t], ac = act(i);
     return { i, d, f, sev: f.sev * 1e13 + od(i, t), name: d.dealer_name, region: d.region, out: out(i, t), use: use(i, t), od: od(i, t),
       odPct: out(i, t) ? od(i, t) / out(i, t) : 0, b0: g("od_0_30", i, t), b1: g("od_31_60", i, t), b2: g("od_61_90", i, t), b3: g("od_90p", i, t),
-      late: lateDays(i, t), unsec: unsec(i, t), owner: ac ? ac.owner : "" };
+      late: lateDays(i, t), unsec: unsec(i, t), owner: ac ? ac.owner : "", risk: riskKey(i, t), seg: segOf(i), act: recOf(i, t) ? recOf(i, t)[5] + (recOf(i, t)[0] ? 1 : 0) : -1 };
   });
   const q = st.q.trim().toLocaleLowerCase("tr");
-  const CH = { all: () => true, flagged: r => r.f.any, rising: r => r.f.rising, limit: r => r.f.limit, aged: r => r.f.aged };
-  const shown = rows.filter(r => CH[st.chip](r) && (!q || `${r.d.dealer_name} ${r.d.city} ${r.d.dealer_id} ${r.d.region} ${r.owner}`.toLocaleLowerCase("tr").includes(q)))
+  const CH = { all: () => true, follow: r => r.f.any || hiRisk(r.i, t) || in90(r.i, t), flagged: r => r.f.any, model: r => hiRisk(r.i, t), rising: r => r.f.rising, limit: r => r.f.limit, aged: r => r.f.aged };
+  if (!CH[st.chip]) st.chip = "all";
+  const shown = rows.filter(r => CH[st.chip](r) && (!st.segF || r.seg === st.segF) && (!q || `${r.d.dealer_name} ${r.d.city} ${r.d.dealer_id} ${r.d.region} ${r.owner}`.toLocaleLowerCase("tr").includes(q)))
     .sort((x, y) => { const a = x[st.sort.k], b = y[st.sort.k]; return (typeof a === "string" ? a.localeCompare(b, "tr") : a - b) * st.sort.dir; });
   const cols = [["name", "Dealer"], ["region", "Region"], ["out", "Balance", "r"], ["use", "Limit use", "", "Balance ÷ credit limit. Amber above 90%, red above 100%."], ["od", "Overdue", "r"], ["odPct", "Overdue %", "r", "Overdue ÷ balance."],
-    ["b0", "0–30", "r", "Overdue split by days past due: 0–30, 31–60, 61–90 and 90+."], ["b1", "31–60", "r"], ["b2", "61–90", "r"], ["b3", "90+", "r"], ["late", "Days late", "r", "Days paid late: overdue ÷ last 3 months' sales × days. 0 means the dealer pays on time."], ["unsec", "Not covered", "r", "Balance above the collateral in force."], ["owner", "Owner"], ["sev", "Status", "", "Act: two or more warning rules tripped. Watch: one."]];
+    ["b0", "0–30", "r", "Overdue split by days past due: 0–30, 31–60, 61–90 and 90+."], ["b1", "31–60", "r"], ["b2", "61–90", "r"], ["b3", "90+", "r"], ["late", "Days late", "r", "Days paid late: overdue ÷ last 3 months' sales × days. 0 means the dealer pays on time."], ["unsec", "Not covered", "r", "Balance above the collateral in force."], ["owner", "Owner"], ["seg", "Segment", "", "Payment-behaviour segment over the last 12 months (Segments page)."], ["sev", "Rule", "", "Phase 1 warning rules. Act: two or more tripped. Watch: one."], ["risk", "Chance of 90+", "", riskHelp()], ["act", "Best action", "", actHelp]];
   main.innerHTML = `<section class="page">
     ${phead("Every dealer at a glance",
       `one row per dealer for ${esc(scope())} at ${mLabel(t, true)}. Search by name, city, region or owner. Click a column header to sort and a row to open the dealer.`)}
     <div class="toolbar">
       <input class="search" id="q" type="search" placeholder="Search dealers" value="${esc(st.q)}" aria-label="Search dealers">
-      <div class="seg" role="group" aria-label="Flag filter">${[["all", "All"], ["flagged", "Any flag"], ["rising", "Overdue rising"], ["limit", "Limit over 90%"], ["aged", "90+ over 10%"]]
+      <div class="seg" role="group" aria-label="Flag filter">${[["all", "All"], ["follow", "Needs follow-up"], ["flagged", "Any flag"], ["model", "Model: high risk"], ["rising", "Overdue rising"], ["limit", "Limit over 90%"], ["aged", "90+ over 10%"]]
         .map(([k, l]) => `<button type="button" data-chip="${k}" aria-pressed="${st.chip === k}">${l} (${rows.filter(CH[k]).length})</button>`).join("")}</div>
     </div>
+    ${st.segF ? `<p class="count" style="margin-top:-16px">Segment: ${segTagN(st.segF)} <button class="linkbtn" type="button" id="seg-clear" style="margin-left:12px;padding:0">Show all segments</button></p>` : ""}
     <div class="tbl-wrap boxed" id="t-dealers"><table><thead><tr>${cols.map(([k, l, c, hp]) => `<th class="s ${c || ""}" data-k="${k}" ${st.sort.k === k ? `data-dir="${st.sort.dir}"` : ""}>${l}${hp ? help(hp) : ""}</th>`).join("")}</tr></thead>
     <tbody>${shown.map(r => `<tr class="go" data-i="${r.i}" tabindex="0">
       <td>${esc(r.name)}<div class="meta">${r.d.dealer_id} · ${esc(r.d.city)} · ${r.d.brand} · tier ${r.d.tier}</div></td>
       <td>${esc(r.region)}</td><td class="r">${fmtM(r.out)}</td><td>${useBar(r.use)}</td><td class="r">${zero(r.od)}</td><td class="r">${pct(r.odPct)}</td>
       <td class="r">${zero(r.b0)}</td><td class="r">${zero(r.b1)}</td><td class="r">${zero(r.b2)}</td><td class="r">${zero(r.b3)}</td>
       <td class="r">${Math.round(r.late)}</td><td class="r">${zero(r.unsec)}</td><td>${r.owner ? esc(r.owner) : `<span class="zero">–</span>`}</td>
-      <td><div class="statuscell">${pill(r.f.sev)}${chips(r.f, r.use)}</div></td></tr>`).join("") || `<tr><td colspan="${cols.length}" class="count" style="padding:28px">No dealers match. Clear the search or pick another flag filter.</td></tr>`}</tbody></table></div>
+      <td>${segTag(r.i)}</td><td><div class="statuscell">${pill(r.f.sev)}${chips(r.f, r.use)}</div></td><td>${riskCell(r.i, t)}</td><td>${actCell(r.i, t)}</td></tr>`).join("") || `<tr><td colspan="${cols.length}" class="count" style="padding:28px">No dealers match. Clear the search or pick another flag filter.</td></tr>`}</tbody></table></div>
     <p class="count">${shown.length} of ${rows.length} dealers shown</p>
   </section>`;
   const qEl = document.getElementById("q");
   qEl.oninput = () => { st.q = qEl.value; const pos = qEl.selectionStart; render(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(pos, pos); };
   main.querySelectorAll("[data-chip]").forEach(b => b.onclick = () => { st.chip = b.dataset.chip; render(); });
-  main.querySelectorAll("th.s").forEach(th => th.onclick = () => { const k = th.dataset.k; st.sort = st.sort.k === k ? { k, dir: -st.sort.dir } : { k, dir: ["name", "region", "owner"].includes(k) ? 1 : -1 }; render(); });
+  const sc0 = document.getElementById("seg-clear"); if (sc0) sc0.onclick = () => { st.segF = ""; render(); };
+  main.querySelectorAll("th.s").forEach(th => th.onclick = () => { const k = th.dataset.k; st.sort = st.sort.k === k ? { k, dir: -st.sort.dir } : { k, dir: ["name", "region", "owner", "seg"].includes(k) ? 1 : -1 }; render(); });
   bindRows();
 }
 
@@ -982,6 +1098,10 @@ function pageDealer() {
   const others = D.dealers.map((x, k) => [k, x]).sort((x, y) => x[1].dealer_name.localeCompare(y[1].dealer_name, "tr"));
   const keys = [["not_due", "Not yet due", "--notdue"], ...BK.map(b => [b.f, b.label, b.col])], span = Array.from({ length: M }, (_, k) => k);
   const p = t > 0 ? t - 1 : null;
+  const rk = risk(i, t), mwhy = (MD.why[i][t] || []).map(([j, v]) => REASON[FEAT[j]](v));
+  const sg = SEGS.find(x => x.name === segOf(i)), mine = MD.seg.mine[i];
+  const riskTitle = rk == null ? "No model score this month" : rk === -1 ? `Already 90+ days overdue in ${mLabel(t, true)}`
+    : `${pct(rk)} chance of going 90+ days overdue by ${addM(t, 3)}`;
   main.innerHTML = `<section class="page">
     ${phead("Why is this dealer flagged, and what is being done?",
       `one dealer as of ${mLabel(t, true)}. Bars show what the dealer owed at each month-end, split by days past due; the dark line is its credit limit.`)}
@@ -1007,6 +1127,21 @@ function pageDealer() {
           <div>Owner</div><div>${esc(ac.owner)}</div><div>Status</div><div>${esc(ac.status)}</div><div>Last contact</div><div>${dayStr(ac.contact)}</div>
           <div>Promise to pay</div><div>${ac.ptp ? `${fmtM(ac.ptpAmt)} by ${dayStr(ac.ptp)}` : "None"}</div></div>` : !logOn() ? `<p class="note">The collections log covers ${mLabel(actionAsOf, true)} only. Select that month to see owner, next step and promise to pay.</p>` : `<p class="note">The dealer is not flagged in ${mLabel(actionAsOf, true)}, so it has no entry in the log.</p>`}</div></div>
     </div>
+    <div class="grid2" id="t-dmodel">
+      <div class="card"><h3>${riskTitle} ${rk != null && rk !== -1 ? (rk >= thr() ? `<span class="pill act">High risk</span>` : `<span class="pill ok">Below threshold</span>`) : ""}${help(rk == null ? "Scores need 3 months of history, so they start in Feb 2025." : rk === -1 ? "More than 2% of the balance is over 90 days past due, so the model does not forecast it. The line shows earlier months' scores." : `${riskHelp()} The line shows the score at each month-end; the dashed line is the threshold.`)}</h3>
+        <div class="body">${mwhy.length ? `<p class="note" style="margin-bottom:10px">What pushes the score up</p><ul class="flaglist">${mwhy.map(w => `<li class="${rk >= thr() ? "c" : ""}">${esc(w)}</li>`).join("")}</ul>` : rk != null && rk !== -1 ? `<p class="note">Nothing in its payment history, aging or limit use points to 90+.</p>` : ""}
+        <div class="chart" id="c-d-risk" style="margin-top:16px"></div></div></div>
+      <div class="card" style="--sc:var(${SEGCOL[sg.name]})"><h3>Segment: ${segTagN(sg.name)}${help("Payment-behaviour segment from k-means over Nov 2025 to Oct 2026. The Segments page shows all four.")}</h3>
+        <div class="body"><p style="margin-bottom:14px">${esc(sg.action)}</p>
+        ${(() => { const r = recOf(i, t); return r ? `<p style="margin-bottom:14px"><span class="note">Pilot model, ${mLabel(t)}:</span> ${r[0] ? `${esc(MD.act.labels[r[0]])}. Chance of 90+ at the quarter end ${pct(r[1])} with no action, ${pct(r[1 + r[0]])} with it; expected saving ${fmtM(r[5])}.` : `no action pays yet (chance of 90+ at the quarter end ${pct(r[1])}).`}</p>` : ""; })()}
+        <p class="note" style="margin-bottom:8px">Last 12 months: this dealer · segment average</p><div class="def">
+          <div>Days late at payment</div><div>${Math.round(mine.days_late)} days · segment ${Math.round(sg.centre.days_late)}</div>
+          <div>Change over the year</div><div>${sgn(mine.late_trend, a => `${Math.round(a)} days`)} · segment ${sgn(sg.centre.late_trend, a => `${Math.round(a)} days`)}</div>
+          <div>Payments in parts</div><div>${pct(mine.partial_share)} · segment ${pct(sg.centre.partial_share)}</div>
+          <div>90+ share of balance</div><div>${pct(mine.share_90p, 1)} · segment ${pct(sg.centre.share_90p, 1)}</div>
+          <div>Limit use</div><div>${pct(mine.limit_use)} · segment ${pct(sg.centre.limit_use)}</div>
+        </div></div></div>
+    </div>
     <div class="grid2">
       ${card({ title: "Balance by aging bucket against the credit limit", sub: "Month-end balance split by days past due. Click a bar to change the as-of month.", id: "c-d-bal",
         extra: legend(keys, `<span><i class="ln" style="background:var(--ink)"></i>Credit limit</span>`) })}
@@ -1029,9 +1164,328 @@ function pageDealer() {
       tipFn: k => `${mLabel(k, true)} · balance ${fmtM(out(i, k))}\nLimit ${fmtM(g("credit_limit", i, k))} (${pct(use(i, k))} used)\n${keys.map(x => `${x[1]}: ${fmtM(g(x[0], i, k))}`).reverse().join("\n")}`,
       onClick: setMonth,
     });
+    const rv = span.map(k => { const x = risk(i, k); return x == null || x === -1 ? null : x; });
+    if (rv.some(v => v != null)) lines(document.getElementById("c-d-risk"), {
+      series: [{ name: "Chance of 90+", col: "--s1", vals: rv, fill: true }], ref: thr(), refLabel: `Threshold ${pct(thr())}`, hi: t, fmt: v => pct(v), h: 200,
+      tipFn: k => `${mLabel(k, true)}\n${risk(i, k) == null ? "No score" : risk(i, k) === -1 ? "Already 90+" : `Chance of 90+ by ${addM(k, 3)}: ${pct(risk(i, k))}`}`,
+    });
     lines(document.getElementById("c-d-dso"), {
       series: [{ name: "DSO", col: "--s1", vals: span.map(k => dso(i, k)), fill: true }], ref: d.payment_terms_days, refLabel: `Terms ${d.payment_terms_days} days`, hi: t, fmt: v => `${Math.round(v)}`,
       tipFn: k => `${mLabel(k, true)}\nDSO ${Math.round(dso(i, k))} days\nDays paid late ${Math.round(lateDays(i, k))}`,
+    });
+  };
+  draw(); return draw;
+}
+
+// ======================= PHASE 2 CHARTS =======================
+// scatter; pts: [{x, y, col, tip, i}]
+function scatter(el, { pts, xFmt, yFmt, xLabel, yLabel, h = 330, onClick }) {
+  const w = W(el), m = { l: 56, r: 16, t: 30, b: 46 };
+  const tx = ticks(Math.min(0, ...pts.map(p => p.x)), Math.max(...pts.map(p => p.x)), 5), ty = ticks(Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.y)), 4);
+  const x0 = tx[0], x1 = tx[tx.length - 1], y0 = ty[0], y1 = ty[ty.length - 1];
+  const sx = v => m.l + (v - x0) / (x1 - x0) * (w - m.l - m.r), sy = v => m.t + (1 - (v - y0) / (y1 - y0)) * (h - m.t - m.b);
+  let s = svgOpen(w, h);
+  for (const t of ty) s += `<line class="${t === 0 ? "base" : "grid"}" x1="${m.l}" x2="${w - m.r}" y1="${sy(t)}" y2="${sy(t)}"/><text x="${m.l - 8}" y="${sy(t) + 4}" text-anchor="end">${yFmt(t)}</text>`;
+  for (const t of tx) s += `<text x="${sx(t)}" y="${h - 28}" text-anchor="middle">${xFmt(t)}</text>`;
+  s += `<text x="${(m.l + w - m.r) / 2}" y="${h - 6}" text-anchor="middle">${esc(xLabel)}</text><text x="${m.l - 48}" y="14">${esc(yLabel)}</text>`;
+  for (const p of pts) s += `<rect class="pt${onClick ? " clk" : ""}" data-i="${p.i}" x="${sx(p.x) - 4.5}" y="${sy(p.y) - 4.5}" width="9" height="9" fill="var(${p.col})" stroke="var(--surface)" stroke-width="1" data-tip="${esc(p.tip)}"/>`;
+  el.innerHTML = s + "</svg>";
+  if (onClick) el.querySelectorAll(".pt").forEach(r => r.addEventListener("click", () => onClick(+r.dataset.i)));
+}
+// small line over k with the chosen k marked; vals: [{k, v}]
+function kLine(el, { vals, k, fmt, h = 180, tipFn }) {
+  const w = W(el), m = { l: 52, r: 24, t: 14, b: 28 };
+  const vs = vals.map(x => x.v), tk = ticks(Math.min(...vs) * 0.96, Math.max(...vs) * 1.02, 3), lo = tk[0], hi = tk[tk.length - 1];
+  const sx = kk => m.l + (kk - vals[0].k) / (vals[vals.length - 1].k - vals[0].k) * (w - m.l - m.r), sy = v => m.t + (1 - (v - lo) / (hi - lo)) * (h - m.t - m.b);
+  let s = svgOpen(w, h);
+  for (const t of tk) s += `<line class="grid" x1="${m.l}" x2="${w - m.r}" y1="${sy(t)}" y2="${sy(t)}"/><text x="${m.l - 8}" y="${sy(t) + 4}" text-anchor="end">${fmt(t)}</text>`;
+  s += `<line x1="${sx(k)}" x2="${sx(k)}" y1="${m.t}" y2="${h - m.b}" stroke="var(--brand)" stroke-dasharray="2 3"/>`;
+  s += `<polyline points="${vals.map(x => `${sx(x.k)},${sy(x.v)}`).join(" ")}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
+  for (const x of vals) s += `<text x="${sx(x.k)}" y="${h - 8}" text-anchor="middle">${x.k}</text><rect x="${sx(x.k) - 4.5}" y="${sy(x.v) - 4.5}" width="9" height="9" fill="var(${x.k === k ? "--brand" : "--s1"})" stroke="var(--surface)" stroke-width="1.5" data-tip="${esc(tipFn(x))}"/>`;
+  el.innerHTML = s + "</svg>";
+}
+// total test cost at each threshold; rows: test rows; refs: [{label, v}]
+function costCurve(el, { rows, refs, h = 240 }) {
+  const w = W(el), m = { l: 56, r: 16, t: 16, b: 44 };
+  const xs = Array.from({ length: 49 }, (_, j) => (j + 1) / 50);
+  const cAt = th => rows.reduce((s, r) => s + (r[3] && r[2] < th ? cost.miss : !r[3] && r[2] >= th ? cost.fa : 0), 0);
+  const vals = xs.map(cAt), th = thr(), cur = cAt(th);
+  const tk = ticks(0, Math.max(...vals, ...refs.map(r => r.v)) * 1.04 || 1, 4), top = tk[tk.length - 1];
+  const sx = v => m.l + v * (w - m.l - m.r), sy = v => m.t + (1 - v / top) * (h - m.t - m.b);
+  let s = svgOpen(w, h);
+  for (const t of tk) s += `<line class="grid" x1="${m.l}" x2="${w - m.r}" y1="${sy(t)}" y2="${sy(t)}"/><text x="${m.l - 8}" y="${sy(t) + 4}" text-anchor="end">${fmtM(t, 0)}</text>`;
+  for (const t of [0, .25, .5, .75, 1]) s += `<text x="${sx(t)}" y="${h - 26}" text-anchor="${t === 0 ? "start" : t === 1 ? "end" : "middle"}">${pct(t)}</text>`;
+  s += `<text x="${(m.l + w - m.r) / 2}" y="${h - 6}" text-anchor="middle">Threshold: act when the chance is at least</text>`;
+  for (const r of refs) s += `<line x1="${m.l}" x2="${w - m.r}" y1="${sy(r.v)}" y2="${sy(r.v)}" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${w - m.r - 4}" y="${sy(r.v) - 6}" text-anchor="end" class="lbl">${esc(r.label)} ${fmtM(r.v)}</text>`;
+  s += `<polyline points="${xs.map((x, j) => `${sx(x).toFixed(1)},${sy(vals[j]).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
+  s += `<line x1="${sx(th)}" x2="${sx(th)}" y1="${sy(cur)}" y2="${h - m.b}" stroke="var(--brand)" stroke-dasharray="2 3"/><rect x="${sx(th) - 5}" y="${sy(cur) - 5}" width="10" height="10" fill="var(--brand)"/>`;
+  s += `<text x="${sx(th) + 10}" y="${sy(cur) + 18}" class="val">Model at ${pct(th)}: ${fmtM(cur)}</text>`;
+  const cw = (w - m.l - m.r) / 50;
+  xs.forEach((x, j) => { s += `<rect class="hit" x="${sx(x) - cw / 2}" y="${m.t}" width="${cw}" height="${h - m.t - m.b}" data-tip="Act at ${pct(x)} or more\nCost on the test months ${fmtM(vals[j])}"/>`; });
+  el.innerHTML = s + "</svg>";
+}
+// month strip showing how the months were used
+function timeline(el, { parts }) {
+  const w = W(el), h = 58, n = M, cw = w / n;
+  let s = svgOpen(w, h);
+  for (const p of parts) {
+    for (let k = p.a; k <= p.b; k++) s += `<rect x="${k * cw + 1}" y="4" width="${Math.max(1, cw - 2)}" height="20" fill="var(${p.col})" data-tip="${esc(`${mLabel(k, true)}\n${p.tip}`)}"/>`;
+    const mid = (p.a + p.b + 1) / 2 * cw;
+    s += `<text x="${mid}" y="42" text-anchor="middle" class="lbl">${esc(p.label)}</text>`;
+  }
+  s += `<text x="0" y="${h - 2}">${mLabel(0)}</text><text x="${w}" y="${h - 2}" text-anchor="end">${mLabel(n - 1)}</text>`;
+  el.innerHTML = s + "</svg>";
+}
+
+// ======================= SEGMENTS =======================
+const SEGF_LABEL = { days_late: "Days late at payment", late_trend: "Change in lateness over the year", late_spread: "Spread of lateness", partial_share: "Payments made in parts", share_90p: "90+ share of balance", limit_use: "Limit use" };
+const SEGF_FMT = { days_late: v => `${Math.round(v)} days`, late_trend: v => sgn(v, a => `${Math.round(a)} days`), late_spread: v => `${Math.round(v)} days`, partial_share: v => pct(v), share_90p: v => pct(v, 1), limit_use: v => pct(v) };
+function pageSegments() {
+  const I = ids(), t = st.t;
+  const S = SEGS.map(sg => {
+    const X = I.filter(i => segOf(i) === sg.name);
+    return { ...sg, X, n: X.length, bal: X.reduce((s, i) => s + out(i, t), 0), odv: X.reduce((s, i) => s + od(i, t), 0), hi: X.filter(i => hiRisk(i, t)).length, n90: X.filter(i => in90(i, t)).length };
+  });
+  const tot = S.reduce((s, x) => s + x.bal, 0) || 1;
+  const trendTxt = v => v > 10 ? `${Math.round(v)} days later than a year ago` : v < -10 ? `${Math.round(-v)} days sooner than a year ago` : "steady over the year";
+  const slip = S.find(x => x.name === "Slipping"), ser = MD.seg;
+  main.innerHTML = `<section class="page">
+    ${phead("Which collection strategy fits each dealer?",
+      `dealers grouped by how they paid from Nov 2025 to Oct 2026, with k-means on six payment-behaviour measures. Membership is fixed; balances follow the as-of month (${mLabel(t, true)}) and the filters. Click a segment to list its dealers.`)}
+    <div class="segs" id="t-segs">${S.map(x => `<div class="segcard" style="--sc:var(${SEGCOL[x.name]})">
+      <h3>${esc(x.name)}</h3>
+      <div class="v">${x.n} <small>${x.n === 1 ? "dealer" : "dealers"}</small></div>
+      <div class="d">Balance ${fmtM(x.bal)}, ${pct(x.bal / tot)} of the total</div>
+      <div class="d">Overdue ${fmtM(x.odv)}, ${pct(x.bal ? x.odv / x.bal : 0)} of its balance</div>
+      <div class="d">Pays ${pl(Math.round(x.centre.days_late), "day", "days")} late, ${trendTxt(x.centre.late_trend)}</div>
+      <div class="d">${x.hi} at high risk of 90+ · ${x.n90} already 90+</div>
+      <p class="act"><span>Action</span>${esc(x.action)}</p>
+      <button class="linkbtn" type="button" data-seg="${esc(x.name)}">See the ${pl(x.n, "dealer", "dealers")}</button></div>`).join("")}</div>
+    <div class="grid2">
+      ${card({ title: slip && slip.n ? `${pl(slip.n, "Slipping dealer pays", "Slipping dealers pay")} far later than a year ago; the rest hold steady` : "Each dealer by lateness and its change over the year",
+        sub: "Each square is a dealer: average days late at payment over the last 12 months against the change from the first to the last quarter (capped at ±60 days). Click a dealer to open it.", id: "c-seg-sc",
+        extra: legend(SEGS.map(x => ["", x.name, SEGCOL[x.name]])) })}
+      <div class="card"><h3>${(() => { const sl = ser.sil, best = sl.reduce((m, x) => x.score > m.score ? x : m), s4 = sl.find(x => x.k === 4);
+        return best.k === 4 ? "Four segments: the elbow bends and the silhouette peaks at four" : `Four segments: the elbow bends at four; the silhouette is nearly flat beyond it (${s4.score.toFixed(2)} at four, ${best.score.toFixed(2)} at ${best.k})`; })()}${help(`k-means for 2 to 8 segments on the six measures, standardised. The spread inside segments stops falling fast after four. The silhouette (how well dealers sit in their own segment, higher is better) changes little from four upward, and across ${MD.robust ? MD.robust.n : 20} other random draws its top pick was usually 6 or 7 and four only ${MD.robust ? MD.robust.sil_k4_best : "–"} time(s). So four is a business choice: few enough for one collection strategy each, and the elbow supports it; more segments split off groups too small to run their own strategy. Check against the patterns built into the dummy data: adjusted Rand index ${ser.ari.toFixed(2)}.`)}</h3>
+        <div class="body"><p class="note">Spread inside segments (elbow)</p><div class="chart" id="c-elbow"></div>
+        <p class="note" style="margin-top:12px">Silhouette</p><div class="chart" id="c-sil"></div></div></div>
+    </div>
+    <div class="card"><h3>What each segment looks like${help("Average of each measure in the segment, Nov 2025 to Oct 2026. These six measures are what k-means grouped on.")}</h3>
+      <div class="body"><div class="tbl-wrap"><table><thead><tr><th>Measure</th>${SEGS.map(x => `<th class="r">${segTagN(x.name)}</th>`).join("")}</tr></thead><tbody>
+        ${ser.features.map(f => `<tr><td>${SEGF_LABEL[f]}</td>${SEGS.map(x => `<td class="r">${SEGF_FMT[f](x.centre[f])}</td>`).join("")}</tr>`).join("")}
+      </tbody></table></div></div></div>
+  </section>`;
+  main.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => goPage("dealers", { segF: b.dataset.seg, chip: "all" }));
+  const draw = () => {
+    scatter(document.getElementById("c-seg-sc"), {
+      pts: I.map(i => { const [x, y] = ser.pts[i], d = D.dealers[i]; return { i, x, y, col: SEGCOL[segOf(i)], tip: `${d.dealer_name}, ${d.city}\n${segOf(i)}\nDays late ${Math.round(x)} · change ${sgn(y, a => `${Math.round(a)} days`)}` }; }),
+      xFmt: v => `${v}`, yFmt: v => `${v > 0 ? "+" : ""}${v}`, xLabel: "Days late at payment, last 12 months", yLabel: "Change in days late over the year", onClick: goDealer,
+    });
+    kLine(document.getElementById("c-elbow"), { vals: ser.elbow.map(x => ({ k: x.k, v: x.inertia })), k: ser.k, fmt: v => `${Math.round(v)}`, tipFn: x => `${x.k} segments\nSpread inside segments ${Math.round(x.v)}` });
+    kLine(document.getElementById("c-sil"), { vals: ser.sil.map(x => ({ k: x.k, v: x.score })), k: ser.k, fmt: v => v.toFixed(2), tipFn: x => `${x.k} segments\nSilhouette ${x.v.toFixed(3)}` });
+  };
+  draw(); return draw;
+}
+
+// ======================= MODEL =======================
+function pageModel() {
+  const I = ids(), inI = new Set(I), th = thr();
+  const R = MD.test.filter(r => inI.has(r[0]));          // [dealer, month, chance, went 90+, rule flags, some 90+ debt, limit over 90%, months until 90+]
+  const evalBy = actFn => { const e = { tp: 0, fp: 0, fn: 0, tn: 0 }; for (const r of R) { const a = actFn(r); if (r[3]) a ? e.tp++ : e.fn++; else a ? e.fp++ : e.tn++; } e.cost = e.fn * cost.miss + e.fp * cost.fa; return e; };
+  const E = { none: evalBy(() => false), act: evalBy(r => r[4] >= 2), any: evalBy(r => r[4] >= 1), model: evalBy(r => r[2] >= th) };
+  const pos = E.model.tp + E.model.fn;
+  const auc = sc => { const P = R.filter(r => r[3]), N = R.filter(r => !r[3]); if (!P.length || !N.length) return null; let s = 0; for (const a of P) for (const b of N) s += sc(a) > sc(b) ? 1 : sc(a) === sc(b) ? .5 : 0; return s / P.length / N.length; };
+  const aucM = auc(r => r[2]), aucR = auc(r => r[4]);
+  const miss = R.filter(r => r[3] && r[2] < th).sort((a, b) => a[2] - b[2]), fals = R.filter(r => !r[3] && r[2] >= th).sort((a, b) => b[2] - a[2]);
+  const missBy = [1, 2, 3].map(k => miss.filter(r => r[7] === k).length), fpNear = fals.filter(r => r[5]).length, fpLim = fals.filter(r => r[6]).length;
+  const segRows = SEGS.map(sg => { const X = R.filter(r => segOf(r[0]) === sg.name); return { name: sg.name, n: X.length, pos: X.filter(r => r[3]).length, fn: X.filter(r => r[3] && r[2] < th).length, fp: X.filter(r => !r[3] && r[2] >= th).length }; });
+  const errSegs = segRows.filter(x => x.fn + x.fp).map(x => x.name), cleanSegs = segRows.filter(x => x.n && !(x.fn + x.fp)).map(x => x.name);
+  const bands = [[0, .05], [.05, .1], [.1, .2], [.2, .4], [.4, 1.01]].map(([lo, hi]) => { const X = R.filter(r => r[2] >= lo && r[2] < hi); return { lo, hi: Math.min(hi, 1), n: X.length, pred: X.length ? X.reduce((s, r) => s + r[2], 0) / X.length : null, obs: X.length ? X.filter(r => r[3]).length / X.length : null }; });
+  const sp = MD.split, mi = m => D.months.indexOf(m), lbl = m => mLabel(mi(m), true);
+  const saving = E.act.cost - E.model.cost, dr = MD.drivers;
+  const fmtCost = v => `₺${(v / 1e6).toFixed(2)}`;
+  const caseRow = r => { const d = D.dealers[r[0]]; return `<tr class="go" data-i="${r[0]}" data-t="${r[1]}" tabindex="0"><td>${esc(d.dealer_name)}<div class="meta">${esc(d.city)} · ${esc(segOf(r[0]))}</div></td><td>${mLabel(r[1], true)}</td><td class="r">${pct(r[2])}</td><td>${pill(r[4] >= 2 ? 2 : r[4])}</td><td>${r[3] ? `In ${pl(r[7], "month", "months")}` : r[5] ? "Under 2%" : "No"}</td></tr>`; };
+  const caseHead = `<thead><tr><th>Dealer</th><th>Month</th><th class="r">Chance</th><th>Rule</th><th>Went 90+</th></tr></thead>`;
+  main.innerHTML = `<section class="page">
+    ${phead("Does the model beat the warning rules, and where does it go wrong?",
+      `every result on this page comes from ${lbl(sp.test[0])} to ${lbl(sp.test[1])}: months set aside before training and used once, at the end. Region, brand, tier and terms filters apply; the as-of month does not.`)}
+    <div class="kpis k4" id="t-model">
+      ${kpi({ k: "Cost on the test months", h: "Misses × cost of a miss + false alarms × cost of a false alarm, over every dealer-month in the test months.", v: fmtM(E.model.cost), d: `Act rule ${fmtM(E.act.cost)} · any flag ${fmtM(E.any.cost)} · no action ${fmtM(E.none.cost)}` })}
+      ${kpi({ k: "90+ cases caught", h: "Dealer-months that went 90+ within 3 months and had an alert at the month-end.", v: `${E.model.tp} <small>of ${pos}</small>`, d: `Act rule ${E.act.tp} · any flag ${E.any.tp}` })}
+      ${kpi({ k: "False alarms", h: "Alerts on dealer-months that did not go 90+ within 3 months.", v: `${E.model.fp}`, d: `Act rule ${E.act.fp} · any flag ${E.any.fp}` })}
+      ${kpi({ k: "Ranking quality", h: "ROC AUC: the chance that a dealer-month that went 90+ scores above one that did not. 0.50 is a coin toss, 1.00 is perfect. For the rules the score is the number of flags.", v: aucM == null ? "–" : aucM.toFixed(2), d: `Rules ${aucR == null ? "–" : aucR.toFixed(2)} · 0.50 is a coin toss` })}
+    </div>
+    <div class="grid2">
+      ${card({ title: saving > 0 ? `The model saves ${fmtM(saving)} against the Act rule on the test months` : `The Act rule costs ${fmtM(-saving)} less than the model on these dealers`,
+        sub: "Cost of each approach on the test months. Bad debt from misses plus margin lost on false alarms, at the costs set on the right.", id: "c-cmp" })}
+      <div class="card"><h3>Act at a ${pct(th)} chance, not 50%${help("Act when chance × cost of a miss is more than (1 − chance) × cost of a false alarm, so the threshold is false alarm ÷ (false alarm + miss). A true alarm costs no lost sales: a dealer that goes 90+ has its orders blocked anyway. Change the costs to move the threshold; every page follows. The curve shows the test cost at each threshold.")}</h3>
+        <div class="body"><div class="costin">
+          <div class="f"><label for="c-miss">Cost of a miss, ₺M${help(`Bad debt that early action would have prevented: ${pct(MD.cost.lossRate)} loss on the balance not covered by collateral, for an average dealer that went 90+ in training.`)}</label><input id="c-miss" type="number" min="0.01" step="0.01" value="${(cost.miss / 1e6).toFixed(2)}"></div>
+          <div class="f"><label for="c-fa">Cost of a false alarm, ₺M${help(`Margin lost on orders held back: ${pct(MD.cost.hold)} of 3 months' sales × ${pct(MD.cost.margin)} gross margin, for an average dealer in training.`)}</label><input id="c-fa" type="number" min="0.01" step="0.01" value="${(cost.fa / 1e6).toFixed(2)}"></div>
+          <button class="linkbtn" type="button" id="c-reset">Reset</button>
+        </div><div class="chart" id="c-thr" style="margin-top:16px"></div></div></div>
+    </div>
+    <div class="grid2">
+      ${card({ title: `${dr[0].label} and ${dr[1].label.toLowerCase()} drive the score most`,
+        sub: "Bar: how much the model's average precision drops on the training months when the measure is shuffled. Right: median for dealer-months that went 90+ against those that did not.", id: "c-drv" })}
+      <div class="card"><h3>It misses ${miss.length} of ${pos} cases and raises ${pl(fals.length, "false alarm", "false alarms")}${help(`At the ${pct(th)} threshold, test months only.`)}</h3>
+        <div class="body"><div class="tbl-wrap"><table class="cm"><thead><tr><th></th><th>Went 90+</th><th>Did not</th></tr></thead><tbody>
+          <tr><td>Alert</td><td class="hit">${E.model.tp} caught</td><td class="err">${E.model.fp} false alarms</td></tr>
+          <tr><td>No alert</td><td class="err">${E.model.fn} missed</td><td>${E.model.tn}</td></tr></tbody></table></div>
+          <ul class="flaglist" style="margin-top:20px">
+            ${miss.length ? `<li class="c">${missBy[2] ? `${missBy[2]} of the ${miss.length} misses went 90+ three months out, before lateness showed; ` : ""}${missBy[0]} went 90+ the very next month.</li>` : ""}
+            ${fals.length ? `<li>${fpNear} of the ${fals.length} false alarms did build 90+ debt, just under the 2% line; ${fpLim} were above 90% of their credit limit.</li>` : ""}
+            ${cleanSegs.length ? `<li class="ok">No errors among ${cleanSegs.join(", ")} dealers; errors sit in ${errSegs.join(" and ") || "no segment"}.</li>` : ""}
+          </ul>
+          <div class="tbl-wrap" style="margin-top:16px"><table><thead><tr><th>Segment</th><th class="r">Cases${help("Dealer-months in the test months, and how many went 90+.")}</th><th class="r">90+</th><th class="r">Missed</th><th class="r">False</th></tr></thead><tbody>
+            ${segRows.map(x => `<tr><td>${segTagN(x.name)}</td><td class="r">${x.n}</td><td class="r">${x.pos}</td><td class="r">${x.fn}</td><td class="r">${x.fp}</td></tr>`).join("")}</tbody></table></div>
+        </div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>${miss.length ? `The ${pl(miss.length, "miss", "misses")}, lowest score first` : "No misses at this threshold"}${help("Click a row to open the dealer at that month. Went 90+: months until more than 2% of the balance was over 90 days past due.")}</h3>
+        <div class="body">${miss.length ? `<div class="tbl-wrap"><table>${caseHead}<tbody>${miss.slice(0, 8).map(caseRow).join("")}</tbody></table></div>` : ""}
+        ${fals.length ? `<p class="note" style="margin:20px 0 8px">Most confident false alarms</p><div class="tbl-wrap"><table>${caseHead}<tbody>${fals.slice(0, 5).map(caseRow).join("")}</tbody></table></div>` : ""}</div></div>
+      <div class="card"><h3>${(() => { const b = bands[bands.length - 1]; return b.n ? `Scores above 40% came true ${pct(b.obs)} of the time, against ${pct(b.pred)} predicted` : "Predicted against actual"; })()}${help("Dealer-months grouped by score. If the scores are honest, the actual rate of going 90+ matches the average predicted chance in each band.")}</h3>
+        <div class="body"><div class="tbl-wrap"><table><thead><tr><th>Score</th><th class="r">Dealer-months</th><th class="r">Predicted</th><th class="r">Actual</th></tr></thead><tbody>
+          ${bands.map(b => `<tr><td>${pct(b.lo)} to ${pct(b.hi)}</td><td class="r">${b.n}</td><td class="r">${b.pred == null ? "–" : pct(b.pred, 1)}</td><td class="r">${b.obs == null ? "–" : pct(b.obs, 1)}</td></tr>`).join("")}</tbody></table></div>
+          ${(() => { const b = bands[bands.length - 1], r = MD.calibrationRaw[MD.calibrationRaw.length - 1];
+            return `<p class="note" style="margin-top:16px">${MD.calibrated ? `Scores are rescaled (Platt), chosen on the training months because it cut their error (Brier ${MD.brier.raw.toFixed(4)} → ${MD.brier.cal.toFixed(4)}). Before rescaling, scores above 40% predicted ${pct(r.pred)} and came true ${pct(r.obs)}.` : "Scores are not rescaled: rescaling did not help on the training months."}${b.n && b.pred - b.obs > 0.1 ? " The top band still runs hot." : ""}</p>`; })()}</div></div>
+    </div>
+    <div class="grid2">
+      ${(() => { const R = MD.robust; if (!R) return `<div class="card"><h3>Robustness not run yet</h3><div class="body"><p class="note">Run robustness.py.</p></div></div>`;
+        const r2 = x => `${x.median.toFixed(2)} (${x.lo.toFixed(2)} to ${x.hi.toFixed(2)})`;
+        return `<div class="card"><h3>The model beats the best simple rule in ${R.beats_best_simple} of ${R.n} other random draws${help("The whole pipeline (data, split, model choice, calibration, threshold, test) rerun on 20 other random draws of the same dummy world. Median, with the 10th to 90th percentile in brackets. One test window on one draw can flatter a model; this shows the spread.")}</h3>
+        <div class="body"><div class="def">
+          <div>Model cost ÷ Act rule</div><div>${r2(R.ratio_vs_act)}</div>
+          <div>Model cost ÷ best simple approach</div><div>${r2(R.ratio_vs_best_simple)}${help("Best of: Act rule, any flag, no action, on each draw.")}</div>
+          <div>Ranking quality (ROC AUC)</div><div>Model ${r2(R.auc_model)} · rules ${r2(R.auc_rule)}</div>
+          <div>90+ cases per test window</div><div>${Math.round(R.test_pos.median)} (${Math.round(R.test_pos.lo)} to ${Math.round(R.test_pos.hi)})</div>
+          <div>Per-dealer threshold ÷ one threshold</div><div>${r2(R.per_dealer_vs_flat)}</div>
+          <div>Segments match built-in patterns</div><div>Adjusted Rand ${r2(R.ari)}; silhouette favours 4 segments in ${R.sil_k4_best} of ${R.n}</div>
+        </div><p class="note" style="margin-top:16px">Dummy data: AUC near 0.98 is far above the 0.77 to 0.84 reported for real collections data (Wang and Zhou 2024).</p></div></div>`; })()}
+      <div class="card"><h3>${(() => { const R = MD.robust, pdm = MD.perDealer["Model, threshold per dealer"] / MD.perDealer["Model, one threshold"];
+        const lead = !R ? (pdm < 0.95 ? "Each dealer's own threshold cuts the cost further" : "Each dealer's own threshold changes little")
+          : R.per_dealer_vs_flat.median < 0.9 ? "Each dealer's own threshold cuts the cost further"
+          : `A per-dealer threshold ${pdm < 0.95 ? `saved ${pct(1 - pdm)} here` : "changed little here"}, but not reliably across draws`;
+        return `${lead}; beating the rules survives other cost assumptions`; })()}${help("Top: test months scored with each dealer's own costs (25% of its uncovered balance if missed; 20% of its 3 months' orders × 18% margin if a false alarm). A per-dealer threshold acts when chance ≥ its false-alarm cost ÷ (false-alarm cost + miss cost). Bottom: model cost ÷ cost of the best simple approach with the loss rate and the held-back share halved or doubled; below 1 means the model wins.")}</h3>
+        <div class="body"><div class="tbl-wrap"><table><tbody>${Object.entries(MD.perDealer).map(([n, v]) => `<tr><td>${esc(n)}</td><td class="r">${fmtM(v)}</td></tr>`).join("")}</tbody></table></div>
+        <div class="tbl-wrap" style="margin-top:20px"><table><thead><tr><th>Loss rate ↓ · orders held back →</th>${[...new Set(MD.sens.map(x => x.hold))].map(h => `<th class="r">${pct(h)}</th>`).join("")}</tr></thead><tbody>
+          ${[...new Set(MD.sens.map(x => x.loss))].map(l => `<tr><td>${pct(l, 1)}</td>${MD.sens.filter(x => x.loss === l).map(x => `<td class="r">${(x.model / x.rule).toFixed(2)}</td>`).join("")}</tr>`).join("")}
+        </tbody></table></div></div></div>
+    </div>
+    <div class="card"><h3>How the model was built and tested</h3>
+      <div class="body"><div class="chart" id="c-split" style="margin-bottom:20px"></div><div class="def">
+        <div>Predicts</div><div>The chance that a dealer goes 90+ days overdue: ${esc(MD.target)}.</div>
+        <div>Scored</div><div>Every dealer at every month-end from Feb 2025 (3 months of history needed), except dealers already 90+.</div>
+        <div>Features</div><div>${MD.features.map(x => esc(x.label)).join(", ")}. All known at the month-end.</div>
+        <div>Left out</div><div>The collections log (written after the flags fire, so known only after the outcome). Tier, region and payment terms: no gain once payment behaviour is known. The hidden patterns used to build the dummy data.</div>
+        <div>Model</div><div>${esc(MD.chosen)}, picked on the training months with time-series validation, never shuffled (average precision: ${Object.entries(MD.cv).map(([n, v]) => `${esc(n)} ${v.toFixed(2)}`).join(", ")}).</div>
+        <div>Baseline</div><div>The phase 1 rules on the same months: Act (two or more flags) and any flag.</div>
+        <div>Months</div><div>Train ${lbl(sp.train[0])} to ${lbl(sp.train[1])}: ${sp.nTrain} dealer-months, ${sp.posTrain} went 90+. Gap ${lbl(sp.embargo[0])} to ${lbl(sp.embargo[1])}: dropped, as their 3-month outcome runs into the test months. Test ${lbl(sp.test[0])} to ${lbl(sp.test[1])}: ${sp.nTest} dealer-months, ${sp.posTest} went 90+, used once. Live ${lbl(sp.score[0])} to ${lbl(sp.score[1])}: no outcome yet. The model was not refit after the test, so the scores on every page come from the model tested here.</div>
+      </div></div></div>
+  </section>`;
+  main.querySelectorAll("tr.go").forEach(tr => { const go = () => { st.t = +tr.dataset.t; syncFilters(); goDealer(+tr.dataset.i); }; tr.onclick = go; tr.onkeydown = e => { if (e.key === "Enter") go(); }; });
+  const setCost = () => { const a = +document.getElementById("c-miss").value, b = +document.getElementById("c-fa").value; if (a > 0 && b > 0) { cost.miss = a * 1e6; cost.fa = b * 1e6; render(); } };
+  document.getElementById("c-miss").onchange = setCost; document.getElementById("c-fa").onchange = setCost;
+  document.getElementById("c-reset").onclick = () => { cost.miss = MD.cost.miss; cost.fa = MD.cost.false; render(); };
+  const draw = () => {
+    const rows = [["No action", E.none, 0], ["Rule: Act", E.act, 0], ["Rule: any flag", E.any, 0], [`Model at ${pct(th)}`, E.model, 1]];
+    hStack(document.getElementById("c-cmp"), {
+      keys: [["r", "Rules", "--secured"], ["m", "Model", "--s1"]], lw: 130,
+      rows: rows.map(([l, e, isM]) => ({ key: l, label: l, vals: isM ? [0, e.cost] : [e.cost, 0], end: `${fmtM(e.cost)}`,
+        tip: `${l}\nCost ${fmtM(e.cost)}\nCaught ${e.tp} of ${pos}, missed ${e.fn}\nFalse alarms ${e.fp}\nBad debt ${fmtM(e.fn * cost.miss)} + lost margin ${fmtM(e.fp * cost.fa)}` })),
+    });
+    costCurve(document.getElementById("c-thr"), { rows: R, refs: [{ label: "Rule: Act", v: E.act.cost }] });
+    hStack(document.getElementById("c-drv"), {
+      keys: [["v", "Importance", "--s1"]], lw: Math.min(230, W(document.getElementById("c-drv")) * 0.45),
+      rows: dr.map(x => ({ key: x.f, label: x.label, vals: [Math.max(0, x.imp)], end: `${FFMT[x.f](x.stayed)} → ${FFMT[x.f](x.went)}`,
+        tip: `${x.label}\nDrop in average precision when shuffled: ${x.imp.toFixed(3)}\nMedian, did not go 90+: ${FFMT[x.f](x.stayed)}\nMedian, went 90+: ${FFMT[x.f](x.went)}` })),
+    });
+    timeline(document.getElementById("c-split"), { parts: [
+      { a: 0, b: mi(sp.train[0]) - 1, col: "--line", label: "No score", tip: "Under 3 months of history" },
+      { a: mi(sp.train[0]), b: mi(sp.train[1]), col: "--s1", label: "Train", tip: "Training months" },
+      { a: mi(sp.embargo[0]), b: mi(sp.embargo[1]), col: "--line-2", label: "Gap", tip: "Dropped: outcome runs into the test months" },
+      { a: mi(sp.test[0]), b: mi(sp.test[1]), col: "--brand", label: "Test", tip: "Held out, used once at the end" },
+      { a: mi(sp.score[0]), b: mi(sp.score[1]), col: "--warn", label: "Live", tip: "Scored, outcome not known yet" },
+    ] });
+  };
+  draw(); return draw;
+}
+
+// ======================= ACTIONS =======================
+function pageActions() {
+  const I = ids(), t = st.t, AC_ = MD.act, pol = AC_.policies, byN = n => pol.find(x => x.name === n).cost;
+  const mCost = byN("Model"), planAll = byN("Plan for everyone"), none = byN("No action"), rule = byN("Segment-style rule");
+  const R = I.filter(i => recOf(i, t)).map(i => ({ i, r: recOf(i, t) })).sort((x, y) => y.r[5] - x.r[5]);
+  const acting = R.filter(x => x.r[0] > 0), totSave = acting.reduce((s, x) => s + x.r[5], 0);
+  const counts = AC_.labels.map((_, j) => R.filter(x => x.r[0] === j).length);
+  const k1 = (n, l) => `${pl(n, "dealer", "dealers")} ${l}`, SHORT = ["None", "Call", "Freeze", "Plan"];
+  main.innerHTML = `<section class="page">
+    ${phead("Which collection action works, and for whom?",
+      `a randomised collections pilot on a separate network of ${AC_.nDealers} dealers (dummy data). From Feb 2025, each month every pilot dealer with debt more than 30 days overdue was randomly given no action (${pct(AC_.p[0])}), a reminder call, a limit freeze with a guarantee request, or a payment plan (${pct(AC_.p[1])} each). A model learns from it which action pays for which dealer, and is then applied to the 140 dealers here. Results come from the pilot's held-out months, Feb to Jul 2026; filters apply to the recommendations only.`)}
+    <div class="kpis k4" id="t-actions-k">
+      ${kpi({ k: "Cost per decision, model", h: "Average bad debt plus action cost per pilot decision if every dealer had received the model's action, Feb to Jul 2026. Doubly robust estimate from the randomised pilot.", v: fmtM(mCost), d: `No action ${fmtM(none)} · segment-style rule ${fmtM(rule)}` })}
+      ${kpi({ k: "Against a plan for everyone", h: `Giving every overdue dealer a payment plan is the strongest simple policy. 90% interval of the model's saving per decision: ${fmtM(AC_.ci[0])} to ${fmtM(AC_.ci[1])}, so the two are level on cost.`, v: fmtM(planAll - mCost), d: `Saving per decision · 90% interval ${fmtM(AC_.ci[0])} to ${fmtM(AC_.ci[1])}` })}
+      ${kpi({ k: "Payment plans needed", h: "Share of pilot decisions where the model picks a payment plan, against 100% for a plan for everyone. Fewer plans means less workload and less financing cost.", v: pct(AC_.mix.plan), d: `of decisions, against 100% for a plan for everyone` })}
+      ${kpi({ k: `Recommended in ${mLabel(t)}`, h: `Dealers here with debt more than 30 days overdue at ${mLabel(t, true)}, by the model's best action.`, v: `${acting.length} <small>of ${R.length}</small>`, d: `${AC_.labels.map((l, j) => j && counts[j] ? `${counts[j]} ${l.toLowerCase()}` : "").filter(Boolean).join(" · ") || "no action pays"}` })}
+    </div>
+    <div class="grid2">
+      ${card({ title: `Targeted actions cost ${pct(1 - mCost / none)} less than doing nothing and ${pct(1 - mCost / rule)} less than a fixed rule`,
+        sub: "Average cost per pilot decision under each policy, held-out months Feb to Jul 2026: bad debt from dealers 90+ three months later (25% of the balance not covered by collateral) plus the cost of the action. The segment-style rule gives a plan to dealers already 90+, a freeze to dealers paying later, a call to dealers 31–90 days overdue.", id: "c-pol" })}
+      <div class="card"><h3>Only payment plans move 90+ within three months${help("Share of pilot dealers 90+ at the month-end 3 months after the decision, by their state at the decision and the action they were randomly given. All pilot months with a known outcome.")}</h3>
+        <div class="body"><div class="tbl-wrap"><table><thead><tr><th>State at decision</th>${SHORT.map((l, j) => `<th class="r">${l}${j ? "" : help("No action")}</th>`).join("")}</tr></thead><tbody>
+          ${AC_.byState.map(r => `<tr><td>${esc(r.name)}</td>${r.rates.map((v, j) => `<td class="r">${pct(v)}<div class="meta">${r.n[j]} cases</div></td>`).join("")}</tr>`).join("")}
+        </tbody></table></div>
+        <p class="note" style="margin-top:16px">Call: reminder call. Freeze: limit freeze with a guarantee request. Plan: payment plan. Calls and freezes pull payments in by weeks, too little to stop debt crossing 90 days; a plan reschedules all of it.</p></div></div>
+    </div>
+    <div class="card"><h3>${acting.length ? `${k1(acting.length, "")}to act on in ${mLabel(t, true)}, saving an expected ${fmtM(totSave)}` : `No action pays for any dealer in ${mLabel(t, true)}`}${help("Dealers with debt more than 30 days overdue, most expected saving first. Chance of 90+ at the quarter end with no action and with the best action, from the pilot model; saving = drop in expected bad debt minus the action's cost. Click a row to open the dealer.")}</h3>
+      <div class="body">${R.length ? `<div class="tbl-wrap"><table><thead><tr><th>Dealer</th><th>Rule</th><th>Chance of 90+${help(riskHelp())}</th><th>Best action</th><th class="r">90+ at quarter end</th><th class="r">Expected saving</th></tr></thead><tbody>
+        ${R.slice(0, 15).map(({ i, r }) => { const d = D.dealers[i]; return `<tr class="go" data-i="${i}" tabindex="0"><td>${esc(d.dealer_name)}<div class="meta">${esc(d.city)} · ${esc(segOf(i))}</div></td>
+          <td>${pill(FL[i][t].sev)}</td><td>${riskCell(i, t)}</td><td>${esc(AC_.labels[r[0]])}</td>
+          <td class="r">${r[0] ? `${pct(r[1])} → ${pct(r[1 + r[0]])}` : pct(r[1])}</td><td class="r">${r[0] ? fmtM(r[5]) : `<span class="zero">–</span>`}</td></tr>`; }).join("")}
+      </tbody></table></div>${R.length > 15 ? `<p class="note" style="margin-top:16px">${R.length - 15} more on the <a class="inline-link" data-nav="dealers" data-chip="follow">Dealers page</a>, in the Best action column.</p>` : ""}` : ""}</div></div>
+    <div class="grid2">
+      ${(() => { const E = MD.external; if (!E) return "";
+        return `<div class="card"><h3>On real randomised data, the push works on average; targeting it person by person does not, at this size${help(`${E.source}. A South African lender randomly gave some referrers a bonus if the friend they referred repaid: a peer pushing for repayment, much like a collection action. ${E.n} referred loans, ${E.defaults} defaults. Same tools as the action model: a T-learner cross-fitted in 5 folds and doubly robust policy values. Read this page's model as a method that needs more data than this to target well.`)}</h3>
+        <div class="body"><div class="def">
+          <div>Average effect</div><div>Default ${pct(E.effect.rate_without, 1)} without the push, ${pct(E.effect.rate_with, 1)} with it: ${sgn(E.effect.ate, a => `${(a * 100).toFixed(1)} pp`)} (90% interval ${sgn(E.effect.lo, a => `${(a * 100).toFixed(1)}`)} to ${sgn(E.effect.hi, a => `${(a * 100).toFixed(1)} pp`)}).</div>
+          <div>Default rate by policy</div><div>${Object.entries(E.policies).map(([n, v]) => `${esc(n)} ${pct(v, 1)}`).join(" · ")}</div>
+          <div>Targeting check</div><div>In the half the model expected to gain most, the push changed default by ${sgn(-E.halves[1].obs, a => `${(a * 100).toFixed(0)} pp`)}; in the other half by ${sgn(-E.halves[0].obs, a => `${(a * 100).toFixed(0)} pp`)}. The model ranked them backwards: with ${E.n} loans the learned differences are noise, so treating everyone wins.</div>
+          <div>What it calibrates</div><div>A strong push cut the bad outcome by about ${pct(1 - E.effect.rate_with / E.effect.rate_without)}; the pilot's payment plan cuts 90+ by a similar share. Plain reminders do little in published trials, as in the pilot.</div>
+        </div></div></div>`; })()}
+      ${(() => { const R = MD.robust, S = AC_.sens; return `<div class="card"><h3>${R ? `Across ${R.n} random draws, the action model beats a plan for everyone in ${R.act_beats_plan}` : "Cost assumptions"}${help("Top: the whole pilot and action model rerun on other random draws (median, 10th to 90th percentile). Bottom: model cost ÷ plan-for-everyone cost with the loss rate and the plan's financing cost changed; below 1 means the model wins.")}</h3>
+        <div class="body">${R ? `<div class="def">
+          <div>Model ÷ plan for everyone</div><div>${R.act_vs_plan.median.toFixed(2)} (${R.act_vs_plan.lo.toFixed(2)} to ${R.act_vs_plan.hi.toFixed(2)})</div>
+          <div>Model ÷ no action</div><div>${R.act_vs_none.median.toFixed(2)} (${R.act_vs_none.lo.toFixed(2)} to ${R.act_vs_none.hi.toFixed(2)})</div>
+          <div>Model ÷ segment-style rule</div><div>${R.act_vs_rule.median.toFixed(2)} (${R.act_vs_rule.lo.toFixed(2)} to ${R.act_vs_rule.hi.toFixed(2)})</div></div>` : ""}
+        <div class="tbl-wrap" style="margin-top:20px"><table><thead><tr><th>Loss rate ↓ · plan cost →</th>${[...new Set(S.map(x => x.plan))].map(v => `<th class="r">${pct(v)}</th>`).join("")}</tr></thead><tbody>
+          ${[...new Set(S.map(x => x.loss))].map(l => `<tr><td>${pct(l, 1)}</td>${S.filter(x => x.loss === l).map(x => `<td class="r">${(x.Model / x["Plan for everyone"]).toFixed(2)}</td>`).join("")}</tr>`).join("")}
+        </tbody></table></div><p class="note" style="margin-top:16px">The model wins when plans are costly; when plans are cheap and losses high, a plan for everyone is as good or better.</p></div></div>`; })()}
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>${(() => { const hi = a => AC_.uplift.find(u => u.arm === a && u.third === 2), ok = a => hi(a).obs != null && hi(a).obs > 0.05;
+          const good = ["call", "freeze", "plan"].filter(ok).map(a => SHORT[AC_.arms.indexOf(a)].toLowerCase()), bad = ["call", "freeze", "plan"].filter(a => !ok(a)).map(a => SHORT[AC_.arms.indexOf(a)].toLowerCase());
+          return good.length ? `On unseen months, predicted gains hold up for ${good.join(" and ")}${bad.length ? `, not for ${bad.join(" or ")}` : ""}` : "On unseen months, predicted gains do not hold up"; })()}${help("Test months only. Pilot decisions split into thirds by the model's predicted drop in the chance of 90+ from each action; observed drop = 90+ rate with no action minus with the action, in that third. A model that ranks well shows the largest observed drop in the top third.")}</h3>
+        <div class="body"><div class="tbl-wrap"><table><thead><tr><th>Action</th>${["Lowest", "Middle", "Highest"].map(x => `<th class="r">${x} third</th>`).join("")}</tr></thead><tbody>
+          ${AC_.arms.slice(1).map(a => `<tr><td>${SHORT[AC_.arms.indexOf(a)]}</td>${AC_.uplift.filter(u => u.arm === a).map(u => `<td class="r">${u.obs == null ? "–" : sgn(-u.obs, x => `${(x * 100).toFixed(0)} pp`)}<div class="meta">predicted ${sgn(-u.pred, x => `${(x * 100).toFixed(0)} pp`)}</div></td>`).join("")}</tr>`).join("")}
+        </tbody></table></div><p class="note" style="margin-top:16px">Observed change in the 90+ rate against no action; below it, what the model predicted.</p></div></div>
+      <div class="card"><h3>How the action model was built</h3>
+        <div class="body"><div class="def">
+          <div>Data</div><div>${AC_.nAll.toLocaleString("en")} randomised pilot decisions on ${AC_.nDealers} dealers: ${AC_.labels.map((l, j) => `${l.toLowerCase()} ${AC_.counts[j]}`).join(", ")}.</div>
+          <div>Outcome</div><div>90+ at the month-end 3 months after the decision, so a dealer already 90+ can be cured.</div>
+          <div>Model</div><div>${esc(AC_.learner)}, picked on the training months by a split of dealers (${Object.entries(AC_.cv).map(([n, v]) => `${esc(n.split(" (")[0])} ${fmtM(v)} per decision`).join(", ")}). Inputs: ${AC_.feats.map(esc).join(", ")}.</div>
+          <div>Decision</div><div>Per dealer, the action with the lowest expected cost: chance of 90+ × ${pct(AC_.costs.loss)} of the balance not covered + the action's cost (call ₺${AC_.costs.call / 1e3}k; freeze ${pct(AC_.costs.hold)} of 3 months' orders × ${pct(AC_.costs.margin)} margin; plan ${pct(AC_.costs.plan)} of overdue + ₺${AC_.costs.call / 1e3}k).</div>
+          <div>Months</div><div>Train Feb to Oct 2025 (${AC_.nTrain} decisions), test Feb to Jul 2026 (${AC_.nTest}), used once. Policy costs are doubly robust estimates, which stay unbiased because the pilot's chances are known.</div>
+          <div>Limits</div><div>The pilot network is invented, like the rest of the data, and its action effects are built in. Applying it to the 140 dealers assumes they respond the same way. A real pilot needs the same random draw and a few hundred decisions per action.</div>
+        </div></div></div>
+    </div>
+  </section>`;
+  bindRows();
+  const draw = () => {
+    const order = ["No action", "Call everyone", "Freeze everyone", "Plan for everyone", "Segment-style rule", "Model"];
+    hStack(document.getElementById("c-pol"), {
+      keys: [["r", "Simple policy", "--secured"], ["m", "Model", "--s1"]], lw: 150,
+      rows: order.map(n => { const v = byN(n), isM = n === "Model"; return { key: n, label: n, vals: isM ? [0, v] : [v, 0], end: fmtM(v), tip: `${n}\nCost per decision ${fmtM(v)}` }; }),
     });
   };
   draw(); return draw;
@@ -1046,15 +1500,19 @@ function pageGuide() {
     ["drivers", "Open Drivers to see why", "Which regions and dealers moved overdue, how concentrated it is, and whether DSO rose from late payment or longer terms.", "1 min"],
     ["flags", "Open Flags to see how the warnings work", "New and cleared flags each month, and a back-test of whether the rules picked the right dealers.", "30 sec"],
     ["exposure", "Open Exposure to see what is at risk", "How much is covered by guarantees and mortgages, which dealers carry uncovered debt and which guarantees expire soon.", "30 sec"],
-    ["dealers", "Find any dealer", "Search the full list, or click a dealer anywhere on the dashboard to see its history, collateral and open invoices.", "30 sec"],
+    ["segments", "Open Segments to pick a collection strategy", "Four groups of dealers by payment behaviour, each with its size, value and one action.", "30 sec"],
+    ["dealers", "Find any dealer", "Search the full list, or click a dealer anywhere on the dashboard to see its history, risk score, segment, collateral and open invoices.", "30 sec"],
+    ["model", "Open Model to check the prediction", "The model against the phase 1 rules on held-out months, the cost threshold, its main drivers and its mistakes.", "1 min"],
+    ["actions", "Open Actions to choose what to do", "What a randomised collections pilot shows about calls, limit freezes and payment plans, and the best action per dealer.", "1 min"],
   ];
   main.innerHTML = `<section class="page">
     ${phead("Appendix: reading guide, definitions and data",
       "follow the steps in order. The filter bar at the top applies to every page; the as-of month moves every figure to that month-end.")}
-    <div class="card"><h3>Read the dashboard in five minutes</h3><div class="body"><p style="margin-bottom:12px"><button class="tbtn" type="button" data-tour>Take the one-minute tour</button></p><ol class="steps">${steps.map(([pg, t1, x, tm]) => `<li><div><div class="t">${t1}</div><div class="x">${x}</div></div><button class="linkbtn" data-nav="${pg}" type="button">${tm} · open</button></li>`).join("")}</ol></div></div>
+    <div class="card"><h3>Read the dashboard in eight minutes</h3><div class="body"><p style="margin-bottom:12px"><button class="tbtn" type="button" data-tour>Take the two-minute tour</button></p><ol class="steps">${steps.map(([pg, t1, x, tm]) => `<li><div><div class="t">${t1}</div><div class="x">${x}</div></div><button class="linkbtn" data-nav="${pg}" type="button">${tm} · open</button></li>`).join("")}</ol></div></div>
     <div class="card"><h3>What the brief asked for, and what was added</h3><div class="body"><div class="def">
       <div>Asked in the brief</div><div>Overdue by aging bucket by region and dealer, DSO trend by month, credit-limit use per dealer, and two flags: overdue rising 3 months in a row, limit use above 90%. Covered on Overview, Dealers and Dealer detail.</div>
       <div>Added beyond the brief</div><div>A third flag (90+ over 10% of balance), the Drivers analysis, the flag back-test, collateral and exposure, orders blocked, and the collections log. These use extra dummy tables: collateral and actions.</div>
+      <div>Phase 2 brief</div><div>A model that predicts the chance a dealer goes 90+ days overdue within 3 months, shown next to the rules on Overview, Flags, Dealers and Dealer detail, with a threshold set from the cost of a bad debt against lost sales. Dealer segments by payment behaviour on Segments. The test against the rules on Model.</div>
     </div></div></div>
     <div class="card"><h3>Words used on this dashboard</h3><div class="body"><div class="def">
       <div>Receivables (balance)</div><div>What dealers owe at month-end: invoice amounts minus payments received up to that day.</div>
@@ -1069,6 +1527,11 @@ function pageGuide() {
       <div>Not covered</div><div>Balance above collateral. For overdue: overdue above collateral.</div>
       <div>Orders blocked</div><div>Order value held back because the dealer was at or over its credit limit.</div>
       <div>Act and Watch</div><div>Act: two or more warning rules tripped. Watch: one. The Flags page lists the rules.</div>
+      <div>Chance of 90+</div><div>The model's chance that a dealer goes 90+ days overdue (more than 2% of its balance over 90 days past due) within the next 3 months.</div>
+      <div>Threshold</div><div>The chance at which acting pays: cost of a false alarm ÷ (cost of a false alarm + cost of a miss). High risk means at or above it.</div>
+      <div>Bad debt at stake</div><div>Chance of 90+ × balance not covered by collateral (already 90+ counts as certain). The action list is ranked by it.</div>
+      <div>Segment</div><div>One of four groups of dealers with similar payment behaviour over the last 12 months, each with its own collection action.</div>
+      <div>Best action</div><div>The collection action with the lowest expected cost for a dealer (none, reminder call, limit freeze with guarantee request, payment plan), learned from a randomised pilot.</div>
     </div></div></div>
     <div class="grid2">
       <div class="card"><h3>Data behind the dashboard${help(`All data is invented for this exercise. The files are in the data folder.`)}</h3><div class="body"><div class="def">
@@ -1078,12 +1541,18 @@ function pageGuide() {
         <div><code>credit_limits</code></div><div>Limits reviewed every January and July</div>
         <div><code>collateral</code></div><div>Guarantee letters, DBS limits and mortgages with validity dates</div>
         <div><code>actions</code></div><div>Collections log for flagged dealers, Oct 2026</div>
-        <div><code>dealer_month</code></div><div>Month-end snapshot per dealer, built from the tables above</div>
+        <div><code>dealer_month</code></div><div>Month-end snapshot per dealer, built from the tables above, with the model's score and the outcome</div>
+        <div><code>model_features</code></div><div>The model's inputs, outcome, split and score per dealer-month</div>
+        <div><code>dealer_segments</code></div><div>Segment and its six behaviour measures per dealer</div>
+        <div><code>pilot/</code></div><div>Separate network of 280 dealers with a randomised collections pilot, for the action model</div>
       </div></div></div>
       <div class="card"><h3>Assumptions</h3><div class="body"><div class="def">
         <div>Network</div><div>140 dealers in Turkey's 7 regions, selling Arçelik or Beko.</div>
         <div>Sales</div><div>Grow about 2.2% a month in TRY (inflation), with peaks in summer and November.</div>
         <div>Payment behaviour</div><div>Each dealer is on time, slow, improving, deteriorating from some month in 2026, or distressed.</div>
+        <div>Cash squeezes</div><div>Any dealer not distressed can hit a 3 to 6 month squeeze in which it pays later each month and keeps ordering. More likely for small dealers, in the east and south-east, and in January to March.</div>
+        <div>Costs</div><div>A missed 90+ dealer loses 25% of its balance not covered by collateral. A false alarm holds back 20% of 3 months' orders at an 18% margin.</div>
+        <div>Pilot effects</div><div>Actions pull a dealer's payments in: a call by about 25 days for slow or newly slipping dealers, a freeze by about 35 for slipping dealers, a plan by about 60 for distressed dealers, rescuing most never-paid invoices.</div>
         <div>Limits</div><div>Last 3 months' sales × terms × headroom, frozen for dealers in trouble.</div>
         <div>Credit control</div><div>Orders are cut above 95% of the limit and almost stopped above 105%.</div>
         <div>Collateral</div><div>Guarantee letters run 12 months and are not renewed for dealers in trouble.</div>
@@ -1107,7 +1576,7 @@ new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilte
 syncTheme();
 
 // ---------- router ----------
-const PAGES = { overview: pageOverview, drivers: pageDrivers, flags: pageFlags, exposure: pageExposure, dealers: pageDealers, dealer: pageDealer, guide: pageGuide };
+const PAGES = { overview: pageOverview, drivers: pageDrivers, flags: pageFlags, exposure: pageExposure, segments: pageSegments, dealers: pageDealers, dealer: pageDealer, model: pageModel, actions: pageActions, guide: pageGuide };
 let redraw = null;
 function render() {
   document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.page === st.page));
@@ -1120,15 +1589,18 @@ function render() {
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { st.page = b.dataset.page; render(); });
 // ---------- guided tour ----------
 const TOUR = [
-  { page: "overview", sel: "#t-messages", title: "Start with the key messages", text: "Three sentences: how healthy receivables are, what changed in the last three months, and how many dealers need action." },
+  { page: "overview", sel: "#t-messages", title: "Start with the key messages", text: "Four sentences: how healthy receivables are, what changed in the last three months, how many dealers need action, and how many more the model expects to go 90+ days overdue." },
   { page: "overview", sel: "#t-kpis", title: "Six headline measures", text: "Arrows compare with last month: red is worse, green is better. The small line under each number shows the last 12 months." },
   { page: "overview", sel: "#t-kpis .help", title: "Explanations sit behind the ?", text: "Hover over or tap any ? to see how a number is calculated. You will find one next to every title and measure." },
-  { page: "overview", sel: "#t-actions", title: "Who to call first", text: "Flagged dealers ranked by urgency, with owner, next step and any promise to pay. Click a row to open that dealer." },
+  { page: "overview", sel: "#t-actions", title: "Who to call first", text: "Dealers flagged by the rules or the model, ranked by bad debt at stake. The model's chance of going 90+ sits next to the rule status. Click a row to open that dealer." },
   { page: "overview", sel: ".filters", top: true, title: "Filters apply everywhere", text: "Change the month, region, brand, tier or payment terms. Every page and every number follows." },
   { page: "drivers", sel: "#t-drivers", title: "Drivers: why overdue moved", text: "Which regions and dealers added to overdue, how concentrated it is, and whether it comes from late payment or longer terms. Pick the comparison month above the charts." },
   { page: "flags", sel: "#t-flags", title: "Flags: do the warning rules work?", text: "How many dealers trip the three rules each month. Further down, a back-test shows what happened to dealers flagged six months earlier." },
   { page: "exposure", sel: "#t-exposure", title: "Exposure: what could be lost", text: "How much is covered by guarantees, DBS limits and mortgages, which dealers carry uncovered debt, and which guarantees expire soon." },
-  { page: "dealers", sel: "#t-dealers", title: "Every dealer in one table", text: "Search, sort by any column and filter by flag. Click a row for the dealer's history, collateral and open invoices." },
+  { page: "segments", sel: "#t-segs", title: "Segments: one strategy per group", text: "Four groups of dealers by how they pay, each with its size, value and one collection action. Click a segment to list its dealers." },
+  { page: "dealers", sel: "#t-dealers", title: "Every dealer in one table", text: "Search, sort by any column and filter by flag or model risk. Each row shows the rule status, the chance of going 90+, the segment and the best action. Click a row for the dealer's full history." },
+  { page: "model", sel: "#t-model", title: "Model: does it beat the rules?", text: "On months the model never saw, it catches more dealers going 90+ at a lower cost than the rules. Further down: the cost threshold, the drivers and the mistakes." },
+  { page: "actions", sel: "#t-actions-k", title: "Actions: what works, for whom", text: "A randomised collections pilot shows which action pays for which dealer. Its best action appears next to the risk score across the dashboard." },
   { page: null, sel: "#tab-guide", top: true, title: "The Appendix", text: "Reading guide, definitions, data and assumptions. You can restart this tour from there at any time." },
 ];
 const tourEl = document.getElementById("tour"), spot = document.getElementById("tour-spot"), block = document.getElementById("tour-block");
@@ -1161,7 +1633,7 @@ function showStep(k) {
   document.getElementById("tour-next").focus({ preventScroll: true });
 }
 function startTour() {
-  unpin();
+  unpin(); hideWelcome();
   showStep(0);
 }
 function endTour() {
@@ -1189,5 +1661,15 @@ const wantTour = h0 === "tour";      // a link ending in #tour opens the dashboa
 let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => redraw && redraw(), 120); }).observe(main);
 render();
 if (wantTour) startTour();
+
+// first visit: invite to the tour once; never again after the tour or a "Not now" (screenshots pass ?nowelcome)
+const welcome = document.getElementById("welcome");
+function hideWelcome(remember) { welcome.hidden = true; if (remember) try { localStorage.setItem("drw-welcome", "1"); } catch (e) {} }
+let seen = false;
+try { seen = !!(localStorage.getItem("drw-tour") || localStorage.getItem("drw-welcome")); } catch (e) {}
+if (!seen && !wantTour && !/nowelcome/.test(location.search)) setTimeout(() => { if (tourStep < 0) welcome.hidden = false; }, 700);
+document.getElementById("welcome-go").onclick = () => { hideWelcome(true); startTour(); };
+document.getElementById("welcome-no").onclick = document.getElementById("welcome-x").onclick = () => hideWelcome(true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !welcome.hidden) hideWelcome(true); });
 })();
 </script>

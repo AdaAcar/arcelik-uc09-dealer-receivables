@@ -1,36 +1,52 @@
 dealer_id,owner,next_step,status,last_contact,promise_to_pay_date,promise_to_pay_try
 D001,Burak Oral,Legal follow-up,Escalated,2026-10-27,,
 D004,Mehmet Yalçın,Legal follow-up,Escalated,2026-10-07,,
-D007,Burak Oral,Legal follow-up,Escalated,2026-10-23,,
+D007,Burak Oral,Orders blocked until payment,Escalated,2026-10-23,,
 D011,Burak Oral,Orders blocked until payment,Escalated,2026-10-08,,
-D012,Burak Oral,Orders blocked until payment,Escalated,2026-10-06,,
-D014,Mehmet Yalçın,Ask for extra guarantee,Open,2026-10-13,,
-D016,Burak Oral,Ask for extra guarantee,Open,2026-10-21,2026-11-20,1660000.0
-D022,Burak Oral,Call dealer this week,Open,2026-10-30,,
-D023,Burak Oral,Ask for extra guarantee,Open,2026-10-23,2026-11-11,1520000.0
-D026,Mehmet Yalçın,Orders blocked until payment,Escalated,2026-10-06,,
-D029,Mehmet Yalçın,Legal follow-up,Escalated,2026-10-24,,
-D030,Mehmet Yalçın,Ask for extra guarantee,Open,2026-10-10,,
-D033,Burak Oral,Ask for extra guarantee,Open,2026-10-22,2026-11-21,13920000.0
-D034,Burak Oral,Orders blocked until payment,Escalated,2026-10-22,,
-D036,Burak Oral,Legal follow-up,Escalated,2026-10-24,,
-D038,Burak Oral,Orders blocked until payment,Escalated,2026-10-18,,
-D040,Kerem Akgül,Ask for extra guarantee,Open,2026-10-08,2026-11-25,16580000.0
-D042,Kerem Akgül,Orders blocked until payment,Escalated,2026-10-26,,
-D044,Kerem Akgül,Orders blocked until payment,Escalated,2026-10-27,,
-D047,Kerem Akgül,Legal follow-up,Escalated,2026-10-17,,
-D050,Kerem Akgül,Orders blocked until payment,Escalated,2026-10-17,,
-D058,Kerem Akgül,Call dealer this week,Open,2026-10-28,2026-11-28,6200000.0
-D078,Gizem Sezer,Call dealer this week,Open,2026-10-28,,
-D087,Onur Tunç,Call dealer this week,Open,2026-10-04,,
-D088,Onur Tunç,Call dealer this week,Open,2026-10-16,2026-11-22,24390000.0
-D094,Onur Tunç,Call dealer this week,Open,2026-10-14,,
-D095,Onur Tunç,Call dealer this week,Open,2026-10-01,2026-11-20,11010000.0
-D102,Onur Tunç,Orders blocked until payment,Escalated,2026-10-13,,
-D105,Selin Sezer,Orders blocked until payment,Escalated,2026-10-21,,
-D112,Selin Sezer,Ask for extra guarantee,Open,2026-10-14,2026-11-10,1480000.0
-D113,Selin Sezer,Ask for extra guarantee,Open,2026-10-29,,
-D114,Selin Sezer,Legal follow-up,Escalated,2026-10-22,,
-D115,Selin Sezer,Ask for extra guarantee,Open,2026-10-04,2026-11-23,750000.0
-D117,Selin Sezer,Legal follow-up,Escalated,2026-10-11,,
-D129,Deniz Sezer,Call dealer this week,Open,2026-10-03,,
+D016,Burak Oral,Orders blocked until payment,Escalated,2026-10-06,,
+D023,Mehmet Yalçın,Legal follow-up,Escalated,2026-10-13,,
+D024,Burak Oral,Call dealer this week,Open,2026-10-21,2026-11-20,360000.0
+D026,Burak Oral,Orders blocked until payment,Escalated,2026-10-30,,
+D029,Burak Oral,Legal follow-up,Escalated,2026-10-23,,
+D030,Burak Oral,Orders blocked until payment,Escalated,2026-10-08,,
+D033,Burak Oral,Ask for extra guarantee,Open,2026-10-02,2026-11-26,26220000.0
+D034,Mehmet Yalçın,Orders blocked until payment,Escalated,2026-10-28,,
+D036,Mehmet Yalçın,Legal follow-up,Escalated,2026-10-15,,
+D038,Burak Oral,Orders blocked until payment,Escalated,2026-10-22,,
+D039,Kerem Akgül,Agree payment plan,In progress,2026-10-24,2026-11-04,1460000.0
+D040,Kerem Akgül,Orders blocked until payment,Escalated,2026-10-27,,
+D041,Kerem Akgül,Call dealer this week,Open,2026-10-26,2026-11-24,970000.0
+D042,Kerem Akgül,Orders blocked until payment,Escalated,2026-10-27,,
+D043,Kerem Akgül,Ask for extra guarantee,Open,2026-10-17,,
+D044,Kerem Akgül,Orders blocked until payment,Escalated,2026-10-17,,
+D047,Kerem Akgül,Legal follow-up,Escalated,2026-10-28,,
+D050,Can Yalçın,Legal follow-up,Escalated,2026-10-18,,
+D052,Kerem Akgül,Ask for extra guarantee,Open,2026-10-28,,
+D058,Can Yalçın,Call dealer this week,Open,2026-10-04,,
+D065,Selin Sezer,Ask for extra guarantee,Open,2026-10-16,2026-11-22,35970000.0
+D068,Selin Sezer,Ask for extra guarantee,Open,2026-10-14,,
+D076,Gizem Sezer,Orders blocked until payment,Escalated,2026-10-01,,
+D079,Selin Sezer,Legal follow-up,Escalated,2026-10-04,,
+D086,Onur Tunç,Orders blocked until payment,Escalated,2026-10-15,,
+D088,Onur Tunç,Ask for extra guarantee,Open,2026-10-14,,
+D094,Onur Tunç,Orders blocked until payment,Escalated,2026-10-29,,
+D095,Onur Tunç,Call dealer this week,Open,2026-10-25,2026-11-13,32850000.0
+D099,Onur Tunç,Call dealer this week,Open,2026-10-04,2026-11-23,2470000.0
+D100,Onur Tunç,Orders blocked until payment,Escalated,2026-10-11,,
+D102,Onur Tunç,Ask for extra guarantee,Open,2026-10-03,,
+D103,Selin Sezer,Call dealer this week,Open,2026-10-15,2026-11-17,22430000.0
+D104,Selin Sezer,Orders blocked until payment,Escalated,2026-10-25,,
+D105,Selin Sezer,Call dealer this week,Open,2026-10-01,,
+D108,Selin Sezer,Call dealer this week,Open,2026-10-29,,
+D112,Selin Sezer,Orders blocked until payment,Escalated,2026-10-16,,
+D113,Selin Sezer,Ask for extra guarantee,Open,2026-10-12,2026-11-26,12490000.0
+D114,Selin Sezer,Legal follow-up,Escalated,2026-10-14,,
+D117,Selin Sezer,Legal follow-up,Escalated,2026-10-23,,
+D118,Selin Sezer,Ask for extra guarantee,Open,2026-10-14,2026-11-06,9600000.0
+D121,Onur Ergin,Call dealer this week,Open,2026-10-20,2026-11-22,4540000.0
+D125,Onur Ergin,Call dealer this week,Open,2026-10-26,2026-11-06,15770000.0
+D128,Onur Ergin,Orders blocked until payment,Escalated,2026-10-14,,
+D130,Deniz Sezer,Ask for extra guarantee,Open,2026-10-19,,
+D133,Deniz Sezer,Call dealer this week,Open,2026-10-11,,
+D138,Deniz Sezer,Call dealer this week,Open,2026-10-08,2026-11-26,2120000.0
+D140,Deniz Sezer,Ask for extra guarantee,Open,2026-10-09,2026-11-04,3750000.0

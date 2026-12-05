@@ -1,0 +1,45 @@
+{
+ "source": "Bryan, Karlan & Zinman, Referrals (AEJ: Micro), doi:10.7910/DVN/PBQE5A",
+ "n": 239,
+ "treated": 128,
+ "defaults": 28,
+ "effect": {
+  "rate_without": 0.17117117117117117,
+  "rate_with": 0.0703125,
+  "ate": -0.10085867117117117,
+  "lo": -0.1691582616437236,
+  "hi": -0.028333800252136183
+ },
+ "policies": {
+  "No one": 0.16357692391349493,
+  "Everyone": 0.06951166428409693,
+  "Random half": 0.116961266334481,
+  "Model's top half": 0.18273826437536375
+ },
+ "halves": [
+  {
+   "half": "bottom",
+   "pred": 0.05738799854352337,
+   "obs": 0.22657342657342655,
+   "n": 120
+  },
+  {
+   "half": "top",
+   "pred": 0.1403806893153028,
+   "obs": -0.023809523809523808,
+   "n": 119
+  }
+ ],
+ "ci_top_half_vs_everyone": [
+  -0.16607836890781266,
+  -0.05959644099837997
+ ],
+ "features": [
+  "referred_female",
+  "referred_age",
+  "referred_disposableincome",
+  "referred_applicationscore",
+  "referred_requestedamount",
+  "referred_requestedterm"
+ ]
+}

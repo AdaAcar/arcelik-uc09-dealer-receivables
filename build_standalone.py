@@ -1,9 +1,10 @@
-"""Bundle dashboard.html + data.js into one self-contained file you can open offline."""
+"""Bundle dashboard.html + data.js + model.js into one self-contained file you can open offline."""
 from pathlib import Path
 here = Path(__file__).parent
 html = (here / "dashboard.html").read_text(encoding="utf-8")
 data = (here / "data.js").read_text(encoding="utf-8")
 html = html.replace('<script src="data.js"></script>', "<script>" + data + "</script>")
+html = html.replace('<script src="model.js"></script>', "<script>" + (here / "model.js").read_text(encoding="utf-8") + "</script>")
 # embed the light- and dark-mode logos from assets/ (built by tools/make_logos.py)
 import base64
 for name in ("logo.png", "logo-dark.png"):
