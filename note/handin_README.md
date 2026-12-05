@@ -10,4 +10,4 @@
 | `screenshots/` | Every page in light and dark mode. |
 | `source/` | `generate_data.py` (dataset), `train_models.py` (models), `model_report.txt` (training output), `requirements.txt`. |
 
-Online copy: https://claude.ai/artifact/B4PadJtNYHR8RX53cXUydG
+Website: https://adaacar.github.io/arcelik-uc09-dealer-receivables/
