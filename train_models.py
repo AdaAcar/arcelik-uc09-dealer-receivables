@@ -182,7 +182,7 @@ def cost(y, act):
     fn, fp = int(((y == 1) & ~act).sum()), int(((y == 0) & act).sum())
     return dict(cost=fn * C_MISS + fp * C_FALSE, tp=int(((y == 1) & act).sum()), fp=fp, fn=fn, tn=int(((y == 0) & ~act).sum()), flagged=int(act.sum()))
 
-# ---------- 7. the one look at the test months ----------
+# ---------- 7. the test months (never used to fit or tune; robustness.py's fresh draws are the clean check) ----------
 yt, pt, nt = dm.y[te].astype(int), dm.p[te], dm.n_flags[te]
 res = {
     "No action": cost(yt, np.zeros(len(te), bool)),
@@ -383,7 +383,7 @@ learner = min(cvA, key=cvA.get)
 pa_fn = (fit_t if learner.startswith("T") else fit_s)(U_tr)
 print("action learner:", learner)
 
-# the one look at the test months
+# the test months (never used to fit or tune)
 seg_like = {"none": 0, "call": 1, "freeze": 2, "plan": 3}
 te_i = U_te.index
 P_te = pa_fn(XP.loc[te_i])

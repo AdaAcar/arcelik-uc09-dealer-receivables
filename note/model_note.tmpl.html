@@ -32,14 +32,14 @@
 </header>
 
 <h2>What we predict and why it matters</h2>
-<p>The chance that a dealer goes 90+ days overdue (more than 2% of its balance over 90 days past due) at any month-end in the next 3 months, scored at every month-end for every dealer not already 90+. Once debt is 90+ days late, collection slows and write-offs start; three months' notice is enough to tighten the limit, ask for a guarantee or agree a plan first. The score sits next to the phase 1 rules on Overview, Flags, Dealers and Dealer detail; the action list is ranked by bad debt at stake (chance × balance not covered by collateral).</p>
+<p>The chance that a dealer goes 90+ days overdue (more than 2% of its balance over 90 days past due) at any month-end in the next 3 months, scored at every month-end for every dealer not already 90+. Once debt is 90+ days late, collection slows and write-offs start; three months' notice allows action first. The score sits next to the phase 1 rules on Overview, Flags, Dealers and Dealer detail.</p>
 
 <div class="two">
 <div>
 <h2>Features (all known at the month-end)</h2>
 <p>Payment history: change in days late at payment against the 3 months before, days late at payment, share of payments made in parts, balance 31–90 and 61–90 days overdue, 90+ in the last 6 months. DSO trend: change over 3 months. Limit use: level and 3-month change. Also collateral ÷ balance, orders blocked, change in sales. Dropped: the collections log (written after flags fire, so known only after the outcome); tier, region and terms (no gain once behaviour is known).</p>
 <h2>Method</h2>
-<p>Test months set aside first: Feb–Jul 2026 ({{n_test}} dealer-months, {{pos_test}} went 90+), used once. Train: Feb–Oct 2025 ({{n_train}}, {{pos_train}} went 90+); Nov 2025–Jan 2026 dropped because their outcomes run into the test months. Never shuffled. {{chosen}} chosen over gradient boosting on time-series validation (average precision {{cv_lr}} against {{cv_gb}}). {{calib}} Not refit after the test.</p>
+<p>Test months set aside first: Feb–Jul 2026 ({{n_test}} dealer-months, {{pos_test}} went 90+), never used to fit or tune, but seen during design, so {{rb_n}} fresh random draws are the clean test. Train: Feb–Oct 2025 ({{n_train}}, {{pos_train}} went 90+); Nov 2025–Jan 2026 dropped because their outcomes run into the test months. Never shuffled. {{chosen}} chosen over gradient boosting on time-series validation (average precision {{cv_lr}} against {{cv_gb}}). {{calib}} Not refit after the test.</p>
 </div>
 <div>
 <h2>Threshold from costs, not 0.5</h2>

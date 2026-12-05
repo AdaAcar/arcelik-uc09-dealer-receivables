@@ -1317,7 +1317,7 @@ function pageModel() {
   const caseHead = `<thead><tr><th>Dealer</th><th>Month</th><th class="r">Chance</th><th>Rule</th><th>Went 90+</th></tr></thead>`;
   main.innerHTML = `<section class="page">
     ${phead("Does the model beat the warning rules, and where does it go wrong?",
-      `every result on this page comes from ${lbl(sp.test[0])} to ${lbl(sp.test[1])}: months set aside before training and used once, at the end. Region, brand, tier and terms filters apply; the as-of month does not.`)}
+      `every result on this page comes from ${lbl(sp.test[0])} to ${lbl(sp.test[1])}: months never used to fit or tune the model. They were looked at while the design was settled, so the robustness card further down, on fresh random draws untouched during development, is the clean test. Region, brand, tier and terms filters apply; the as-of month does not.`)}
     <div class="kpis k4" id="t-model">
       ${kpi({ k: "Cost on the test months", h: "Misses × cost of a miss + false alarms × cost of a false alarm, over every dealer-month in the test months.", v: fmtM(E.model.cost), d: `Act rule ${fmtM(E.act.cost)} · any flag ${fmtM(E.any.cost)} · no action ${fmtM(E.none.cost)}` })}
       ${kpi({ k: "90+ cases caught", h: "Dealer-months that went 90+ within 3 months and had an alert at the month-end.", v: `${E.model.tp} <small>of ${pos}</small>`, d: `Act rule ${E.act.tp} · any flag ${E.any.tp}` })}
@@ -1390,7 +1390,7 @@ function pageModel() {
         <div>Left out</div><div>The collections log (written after the flags fire, so known only after the outcome). Tier, region and payment terms: no gain once payment behaviour is known. The hidden patterns used to build the dummy data.</div>
         <div>Model</div><div>${esc(MD.chosen)}, picked on the training months with time-series validation, never shuffled (average precision: ${Object.entries(MD.cv).map(([n, v]) => `${esc(n)} ${v.toFixed(2)}`).join(", ")}).</div>
         <div>Baseline</div><div>The phase 1 rules on the same months: Act (two or more flags) and any flag.</div>
-        <div>Months</div><div>Train ${lbl(sp.train[0])} to ${lbl(sp.train[1])}: ${sp.nTrain} dealer-months, ${sp.posTrain} went 90+. Gap ${lbl(sp.embargo[0])} to ${lbl(sp.embargo[1])}: dropped, as their 3-month outcome runs into the test months. Test ${lbl(sp.test[0])} to ${lbl(sp.test[1])}: ${sp.nTest} dealer-months, ${sp.posTest} went 90+, used once. Live ${lbl(sp.score[0])} to ${lbl(sp.score[1])}: no outcome yet. The model was not refit after the test, so the scores on every page come from the model tested here.</div>
+        <div>Months</div><div>Train ${lbl(sp.train[0])} to ${lbl(sp.train[1])}: ${sp.nTrain} dealer-months, ${sp.posTrain} went 90+. Gap ${lbl(sp.embargo[0])} to ${lbl(sp.embargo[1])}: dropped, as their 3-month outcome runs into the test months. Test ${lbl(sp.test[0])} to ${lbl(sp.test[1])}: ${sp.nTest} dealer-months, ${sp.posTest} went 90+, never used to fit or tune (the fresh random draws below are the clean test). Live ${lbl(sp.score[0])} to ${lbl(sp.score[1])}: no outcome yet. The model was not refit after the test, so the scores on every page come from the model tested here.</div>
       </div></div></div>
   </section>`;
   main.querySelectorAll("tr.go").forEach(tr => { const go = () => { st.t = +tr.dataset.t; syncFilters(); goDealer(+tr.dataset.i); }; tr.onclick = go; tr.onkeydown = e => { if (e.key === "Enter") go(); }; });
@@ -1414,7 +1414,7 @@ function pageModel() {
       { a: 0, b: mi(sp.train[0]) - 1, col: "--line", label: "No score", tip: "Under 3 months of history" },
       { a: mi(sp.train[0]), b: mi(sp.train[1]), col: "--s1", label: "Train", tip: "Training months" },
       { a: mi(sp.embargo[0]), b: mi(sp.embargo[1]), col: "--line-2", label: "Gap", tip: "Dropped: outcome runs into the test months" },
-      { a: mi(sp.test[0]), b: mi(sp.test[1]), col: "--brand", label: "Test", tip: "Held out, used once at the end" },
+      { a: mi(sp.test[0]), b: mi(sp.test[1]), col: "--brand", label: "Test", tip: "Held out: never used to fit or tune" },
       { a: mi(sp.score[0]), b: mi(sp.score[1]), col: "--warn", label: "Live", tip: "Scored, outcome not known yet" },
     ] });
   };
@@ -1484,7 +1484,7 @@ function pageActions() {
           <div>Outcome</div><div>90+ at the month-end 3 months after the decision, so a dealer already 90+ can be cured.</div>
           <div>Model</div><div>${esc(AC_.learner)}, picked on the training months by a split of dealers (${Object.entries(AC_.cv).map(([n, v]) => `${esc(n.split(" (")[0])} ${fmtM(v)} per decision`).join(", ")}). Inputs: ${AC_.feats.map(esc).join(", ")}.</div>
           <div>Decision</div><div>Per dealer, the action with the lowest expected cost: chance of 90+ × ${pct(AC_.costs.loss)} of the balance not covered + the action's cost (call ₺${AC_.costs.call / 1e3}k; freeze ${pct(AC_.costs.hold)} of 3 months' orders × ${pct(AC_.costs.margin)} margin; plan ${pct(AC_.costs.plan)} of overdue + ₺${AC_.costs.call / 1e3}k).</div>
-          <div>Months</div><div>Train Feb to Oct 2025 (${AC_.nTrain} decisions), test Feb to Jul 2026 (${AC_.nTest}), used once. Policy costs are doubly robust estimates, which stay unbiased because the pilot's chances are known.</div>
+          <div>Months</div><div>Train Feb to Oct 2025 (${AC_.nTrain} decisions), test Feb to Jul 2026 (${AC_.nTest}), never used for fitting; the fresh random draws are the clean check. Policy costs are doubly robust estimates, which stay unbiased because the pilot's chances are known.</div>
           <div>Limits</div><div>The pilot network is invented, like the rest of the data, and its action effects are built in. Applying it to the 140 dealers assumes they respond the same way. A real pilot needs the same random draw and a few hundred decisions per action.</div>
         </div></div></div>
     </div>

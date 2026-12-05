@@ -39,7 +39,7 @@
 <h2>Data: a randomised pilot</h2>
 <p>Effects can only be measured where actions vary by chance. A separate invented network of 280 dealers (same behaviour, own seed) ran a pilot: each month from Feb 2025, every dealer with debt more than 30 days overdue was randomly given no action (40%) or one action (20% each). 2,047 decisions have an outcome. Keeping the pilot apart leaves the 140 dealers' history, and all phase 2 results, unchanged.</p>
 <h2>Method</h2>
-<p>Inputs: balance 90+, 61–90 and 31–90 days overdue, change in days late at payment, limit use, collateral cover. Train Feb–Oct 2025 (1,041), test Feb–Jul 2026 (661), used once. A T-learner (one logistic regression per action) beat a pooled S-learner on a dealer split of the training months (₺87k against ₺117k per decision). Policy costs are doubly robust estimates, unbiased because the pilot's chances are known; intervals from a bootstrap over dealers.</p>
+<p>Inputs: balance 90+, 61–90 and 31–90 days overdue, change in days late at payment, limit use, collateral cover. Train Feb–Oct 2025 (1,041), test Feb–Jul 2026 (661), never used for fitting; the clean check is the fresh random draws. A T-learner (one logistic regression per action) beat a pooled S-learner on a dealer split of the training months (₺87k against ₺117k per decision). Policy costs are doubly robust estimates, unbiased because the pilot's chances are known; intervals from a bootstrap over dealers.</p>
 </div>
 <div>
 <h2>Real-data check (Bryan, Karlan and Zinman, Referrals)</h2>
