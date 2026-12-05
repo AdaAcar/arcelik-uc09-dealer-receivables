@@ -71,11 +71,11 @@
 <table>
   <tr><th>Table</th><th>Columns</th><th>Rows</th></tr>
   <tr><td>dealers</td><td>dealer_id, dealer_name, city, region, brand, tier, payment_terms_days</td><td>140</td></tr>
-  <tr><td>invoices</td><td>invoice_id, dealer_id, invoice_date, due_date, amount_try, product_group</td><td>24,141</td></tr>
-  <tr><td>payments</td><td>payment_id, invoice_id, dealer_id, payment_date, amount_try, method</td><td>25,877</td></tr>
+  <tr><td>invoices</td><td>invoice_id, dealer_id, invoice_date, due_date, amount_try, product_group</td><td>24,113</td></tr>
+  <tr><td>payments</td><td>payment_id, invoice_id, dealer_id, payment_date, amount_try, method</td><td>25,784</td></tr>
   <tr><td>credit_limits</td><td>dealer_id, effective_from, credit_limit_try, review_reason</td><td>700</td></tr>
   <tr><td>collateral *</td><td>dealer_id, collateral_type, amount_try, valid_from, valid_to</td><td>804</td></tr>
-  <tr><td>actions *</td><td>dealer_id, owner, next_step, status, last_contact, promise_to_pay_date, promise_to_pay_try</td><td>35</td></tr>
+  <tr><td>actions *</td><td>dealer_id, owner, next_step, status, last_contact, promise_to_pay_date, promise_to_pay_try</td><td>51</td></tr>
   <tr><td>dealer_month</td><td>Derived month-end snapshot: balances by bucket, sales, limit, collateral, orders blocked, roll rates, flags</td><td>3,360</td></tr>
 </table>
 <p class="muted" style="margin-top:4px">* Extensions beyond the brief. Full column descriptions: data/README.md.</p>
@@ -83,7 +83,7 @@
 <h2>Assumptions</h2>
 <ul>
   <li>140 dealers across Turkey's 7 regions, Arçelik or Beko, tier A/B/C, payment terms 60, 90 or 120 days; Nov 2024 to Oct 2026, in TRY. Invoices start May 2024 so opening balances are realistic.</li>
-  <li>Sales grow about 2.2% a month (inflation), with peaks in summer and November. Each dealer follows one payment pattern: on time, slow, improving, deteriorating from some month in 2026, or distressed.</li>
+  <li>Sales grow about 2.2% a month (inflation), with peaks in summer and November. Each dealer follows one payment pattern: on time, slow, improving, deteriorating from some month in 2026, or distressed; some also hit a short cash squeeze (added for phase 2).</li>
   <li>Limits are reviewed every January and July, and frozen for dealers in trouble. Credit control cuts orders above 95% of the limit and almost stops them above 105%.</li>
   <li>Guarantee letters run 12 months and are not renewed for dealers in trouble. The collections log reflects Oct 2026 only.</li>
   <li>The back-test is flattered by dummy data; real hit rates will be lower. Rebuild everything with ./build.sh (fixed random seed).</li>

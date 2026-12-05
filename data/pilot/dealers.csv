@@ -1,0 +1,281 @@
+dealer_id,dealer_name,city,region,brand,tier,payment_terms_days
+P001,Çetin Ticaret,Bursa,Marmara,Arçelik,B,90
+P002,Turan Elektronik,Bursa,Marmara,Beko,B,90
+P003,Aydın Beyaz Eşya,İstanbul,Marmara,Beko,C,90
+P004,Akın Ticaret,İstanbul,Marmara,Beko,C,60
+P005,Kurt Ticaret,İstanbul,Marmara,Arçelik,B,60
+P006,Çetin Beyaz Eşya,Tekirdağ,Marmara,Arçelik,B,90
+P007,Sarı Dayanıklı Tüketim,İstanbul,Marmara,Arçelik,A,60
+P008,Ateş Beyaz Eşya,Tekirdağ,Marmara,Beko,B,90
+P009,Kılıç Elektronik,İstanbul,Marmara,Arçelik,A,120
+P010,Öztürk Elektronik,İstanbul,Marmara,Arçelik,C,90
+P011,Çelik Ev Aletleri,İstanbul,Marmara,Arçelik,C,90
+P012,Koç Ev Aletleri,Bursa,Marmara,Arçelik,C,90
+P013,Kara Ticaret,Kocaeli,Marmara,Arçelik,C,120
+P014,Korkmaz Ticaret,İstanbul,Marmara,Arçelik,B,90
+P015,Sarı Beyaz Eşya,Sakarya,Marmara,Arçelik,B,60
+P016,Karaca Elektrik,Sakarya,Marmara,Arçelik,C,90
+P017,Güler Ev Aletleri,İstanbul,Marmara,Arçelik,C,120
+P018,Güneş Dayanıklı Tüketim,Bursa,Marmara,Arçelik,A,60
+P019,Özkan Beyaz Eşya,Bursa,Marmara,Arçelik,C,120
+P020,Demir Beyaz Eşya,Sakarya,Marmara,Beko,B,120
+P021,Kaya Elektronik,İstanbul,Marmara,Beko,C,90
+P022,Öztürk Elektronik,Bursa,Marmara,Arçelik,C,90
+P023,Kurt Dayanıklı Tüketim,Sakarya,Marmara,Arçelik,C,120
+P024,Aslan Beyaz Eşya,İstanbul,Marmara,Beko,B,60
+P025,Aksoy Dayanıklı Tüketim,Tekirdağ,Marmara,Arçelik,C,90
+P026,Karaca Beyaz Eşya,İstanbul,Marmara,Arçelik,B,90
+P027,Özdemir Ticaret,Tekirdağ,Marmara,Beko,C,90
+P028,Aydın Dayanıklı Tüketim,Bursa,Marmara,Arçelik,B,120
+P029,Demir Ticaret,İstanbul,Marmara,Arçelik,B,60
+P030,Aslan Ticaret,İstanbul,Marmara,Beko,B,60
+P031,Polat Ticaret,Bursa,Marmara,Arçelik,B,60
+P032,Demir Beyaz Eşya,Tekirdağ,Marmara,Beko,B,60
+P033,Polat Elektrik,Sakarya,Marmara,Beko,B,120
+P034,Işık Elektronik,İstanbul,Marmara,Beko,C,90
+P035,Sarı Ev Aletleri,Kocaeli,Marmara,Arçelik,A,90
+P036,Kurt Elektronik,Sakarya,Marmara,Arçelik,A,60
+P037,Bulut Dayanıklı Tüketim,Kocaeli,Marmara,Beko,A,120
+P038,Özdemir Elektronik,İstanbul,Marmara,Beko,C,90
+P039,Koç Dayanıklı Tüketim,Balıkesir,Marmara,Beko,B,90
+P040,Kara Ev Aletleri,İstanbul,Marmara,Arçelik,C,60
+P041,Bulut Ev Aletleri,Sakarya,Marmara,Beko,C,60
+P042,Yıldız Beyaz Eşya,Sakarya,Marmara,Beko,A,90
+P043,Özdemir Elektronik,Bursa,Marmara,Arçelik,C,60
+P044,Özkan Beyaz Eşya,Kocaeli,Marmara,Arçelik,B,60
+P045,Kurt Elektrik,Bursa,Marmara,Arçelik,A,90
+P046,Karaca Elektronik,Balıkesir,Marmara,Beko,B,90
+P047,Doğan Ticaret,İstanbul,Marmara,Beko,B,120
+P048,Aksoy Beyaz Eşya,İstanbul,Marmara,Arçelik,C,120
+P049,Özkan Dayanıklı Tüketim,İstanbul,Marmara,Arçelik,B,120
+P050,Şimşek Elektrik,İstanbul,Marmara,Beko,C,60
+P051,Çetin Ticaret,İstanbul,Marmara,Arçelik,A,90
+P052,Karaca Elektrik,İstanbul,Marmara,Beko,B,90
+P053,Güneş Elektrik,Balıkesir,Marmara,Arçelik,B,60
+P054,Çelik Elektrik,İstanbul,Marmara,Arçelik,B,60
+P055,Taş Ticaret,İstanbul,Marmara,Arçelik,B,90
+P056,Kılıç Ev Aletleri,Bursa,Marmara,Arçelik,B,90
+P057,Bulut Ev Aletleri,İstanbul,Marmara,Arçelik,B,90
+P058,Turan Ticaret,İstanbul,Marmara,Arçelik,C,90
+P059,Keskin Dayanıklı Tüketim,Kocaeli,Marmara,Beko,B,60
+P060,Turan Dayanıklı Tüketim,İstanbul,Marmara,Arçelik,C,120
+P061,Akın Elektronik,İstanbul,Marmara,Arçelik,C,90
+P062,Ünal Elektrik,İstanbul,Marmara,Arçelik,B,120
+P063,Arslan Dayanıklı Tüketim,Balıkesir,Marmara,Arçelik,B,90
+P064,Işık Beyaz Eşya,Bursa,Marmara,Beko,A,90
+P065,Yıldırım Elektrik,Kocaeli,Marmara,Beko,C,90
+P066,Çetin Elektronik,İstanbul,Marmara,Arçelik,C,60
+P067,Polat Ev Aletleri,İstanbul,Marmara,Beko,C,90
+P068,Işık Ev Aletleri,İstanbul,Marmara,Beko,C,120
+P069,Özdemir Dayanıklı Tüketim,Tekirdağ,Marmara,Arçelik,A,60
+P070,Öztürk Ev Aletleri,İstanbul,Marmara,Beko,C,90
+P071,Yılmaz Beyaz Eşya,İstanbul,Marmara,Arçelik,B,90
+P072,Uçar Beyaz Eşya,Kocaeli,Marmara,Arçelik,B,60
+P073,Keskin Ticaret,Tekirdağ,Marmara,Arçelik,C,90
+P074,Bulut Dayanıklı Tüketim,Balıkesir,Marmara,Beko,C,60
+P075,Sarı Ticaret,Bursa,Marmara,Beko,C,60
+P076,Özkan Elektrik,İstanbul,Marmara,Arçelik,C,90
+P077,Koç Dayanıklı Tüketim,İzmir,Ege,Beko,C,90
+P078,Turan Dayanıklı Tüketim,Denizli,Ege,Arçelik,B,90
+P079,Aslan Dayanıklı Tüketim,Aydın,Ege,Arçelik,C,60
+P080,Aslan Ticaret,İzmir,Ege,Beko,B,60
+P081,Polat Ev Aletleri,İzmir,Ege,Arçelik,C,120
+P082,Polat Elektronik,Manisa,Ege,Beko,B,60
+P083,Akın Ev Aletleri,Muğla,Ege,Beko,B,90
+P084,Sarı Elektrik,Aydın,Ege,Beko,C,90
+P085,Bozkurt Ev Aletleri,Aydın,Ege,Arçelik,A,90
+P086,Yılmaz Ev Aletleri,Muğla,Ege,Beko,C,90
+P087,Korkmaz Elektronik,İzmir,Ege,Arçelik,B,120
+P088,Karaca Dayanıklı Tüketim,Aydın,Ege,Beko,B,90
+P089,Keskin Beyaz Eşya,İzmir,Ege,Beko,B,90
+P090,Uçar Ticaret,Manisa,Ege,Arçelik,A,60
+P091,Şahin Ev Aletleri,İzmir,Ege,Beko,A,120
+P092,Yıldız Elektronik,İzmir,Ege,Arçelik,A,60
+P093,Demir Elektronik,İzmir,Ege,Beko,B,90
+P094,Şimşek Beyaz Eşya,İzmir,Ege,Arçelik,B,90
+P095,Polat Ev Aletleri,Manisa,Ege,Beko,C,90
+P096,Aksoy Beyaz Eşya,Muğla,Ege,Beko,C,90
+P097,Şimşek Elektrik,Denizli,Ege,Beko,B,120
+P098,Şimşek Ticaret,Aydın,Ege,Arçelik,B,60
+P099,Avcı Ev Aletleri,Aydın,Ege,Beko,B,90
+P100,Taş Elektrik,İzmir,Ege,Beko,B,60
+P101,Uçar Elektronik,Manisa,Ege,Beko,A,90
+P102,Uçar Dayanıklı Tüketim,İzmir,Ege,Arçelik,A,90
+P103,Sarı Dayanıklı Tüketim,Manisa,Ege,Arçelik,B,90
+P104,Koç Ticaret,İzmir,Ege,Beko,C,90
+P105,Korkmaz Beyaz Eşya,Aydın,Ege,Arçelik,B,60
+P106,Özkan Ev Aletleri,İzmir,Ege,Arçelik,C,90
+P107,Şimşek Ticaret,Muğla,Ege,Beko,B,90
+P108,Çelik Dayanıklı Tüketim,Aydın,Ege,Arçelik,A,120
+P109,Güler Beyaz Eşya,Aydın,Ege,Arçelik,C,60
+P110,Keskin Dayanıklı Tüketim,İzmir,Ege,Beko,B,120
+P111,Kara Dayanıklı Tüketim,Muğla,Ege,Arçelik,B,120
+P112,Sarı Ev Aletleri,İzmir,Ege,Beko,A,90
+P113,Çetin Ev Aletleri,İzmir,Ege,Beko,C,90
+P114,Kılıç Elektrik,Denizli,Ege,Arçelik,A,90
+P115,Koç Dayanıklı Tüketim,Manisa,Ege,Arçelik,C,90
+P116,Avcı Elektrik,İzmir,Ege,Arçelik,A,60
+P117,Işık Ticaret,İzmir,Ege,Arçelik,C,120
+P118,Ünal Ev Aletleri,Muğla,Ege,Beko,B,90
+P119,Bozkurt Beyaz Eşya,Aydın,Ege,Beko,A,60
+P120,Akın Elektrik,İzmir,Ege,Arçelik,B,90
+P121,Arslan Ev Aletleri,Sivas,İç Anadolu,Beko,C,60
+P122,Aslan Ticaret,Ankara,İç Anadolu,Arçelik,C,90
+P123,Aydın Beyaz Eşya,Eskişehir,İç Anadolu,Arçelik,C,60
+P124,Polat Ev Aletleri,Konya,İç Anadolu,Beko,C,90
+P125,Akın Elektronik,Sivas,İç Anadolu,Beko,B,60
+P126,Doğan Beyaz Eşya,Kayseri,İç Anadolu,Arçelik,C,90
+P127,Aksoy Beyaz Eşya,Kayseri,İç Anadolu,Beko,C,90
+P128,Bulut Ticaret,Kayseri,İç Anadolu,Beko,B,90
+P129,Aydın Dayanıklı Tüketim,Konya,İç Anadolu,Beko,B,60
+P130,Arslan Elektronik,Ankara,İç Anadolu,Arçelik,C,120
+P131,Kılıç Beyaz Eşya,Ankara,İç Anadolu,Arçelik,B,90
+P132,Kılıç Ev Aletleri,Ankara,İç Anadolu,Beko,C,120
+P133,Arslan Ev Aletleri,Konya,İç Anadolu,Beko,B,90
+P134,Yıldız Ticaret,Kayseri,İç Anadolu,Beko,C,120
+P135,Yıldız Dayanıklı Tüketim,Kayseri,İç Anadolu,Beko,B,90
+P136,Özdemir Elektrik,Sivas,İç Anadolu,Arçelik,B,90
+P137,Işık Ev Aletleri,Eskişehir,İç Anadolu,Arçelik,C,90
+P138,Yılmaz Elektronik,Eskişehir,İç Anadolu,Arçelik,B,60
+P139,Akın Ticaret,Sivas,İç Anadolu,Beko,B,60
+P140,Aslan Ticaret,Eskişehir,İç Anadolu,Beko,B,120
+P141,Bozkurt Ev Aletleri,Sivas,İç Anadolu,Arçelik,B,90
+P142,Kara Beyaz Eşya,Sivas,İç Anadolu,Arçelik,A,60
+P143,Bulut Beyaz Eşya,Sivas,İç Anadolu,Arçelik,C,90
+P144,Kurt Beyaz Eşya,Ankara,İç Anadolu,Beko,B,90
+P145,Kara Beyaz Eşya,Konya,İç Anadolu,Beko,B,90
+P146,Sarı Ticaret,Konya,İç Anadolu,Beko,C,90
+P147,Yılmaz Ev Aletleri,Konya,İç Anadolu,Beko,A,90
+P148,Sarı Dayanıklı Tüketim,Sivas,İç Anadolu,Arçelik,C,90
+P149,Kaya Beyaz Eşya,Ankara,İç Anadolu,Beko,B,120
+P150,Ateş Beyaz Eşya,Sivas,İç Anadolu,Beko,B,60
+P151,Tekin Dayanıklı Tüketim,Ankara,İç Anadolu,Arçelik,B,60
+P152,Çetin Elektronik,Konya,İç Anadolu,Beko,C,120
+P153,Kara Dayanıklı Tüketim,Sivas,İç Anadolu,Beko,B,90
+P154,Taş Ev Aletleri,Sivas,İç Anadolu,Beko,B,60
+P155,Turan Beyaz Eşya,Eskişehir,İç Anadolu,Arçelik,A,90
+P156,Koç Elektronik,Konya,İç Anadolu,Beko,B,90
+P157,Taş Ticaret,Sivas,İç Anadolu,Arçelik,C,60
+P158,Turan Elektronik,Sivas,İç Anadolu,Beko,C,90
+P159,Ateş Ev Aletleri,Sivas,İç Anadolu,Beko,C,90
+P160,Aksoy Elektronik,Kayseri,İç Anadolu,Arçelik,C,60
+P161,Yıldız Ticaret,Ankara,İç Anadolu,Beko,A,90
+P162,Tekin Elektronik,Sivas,İç Anadolu,Beko,C,90
+P163,Işık Elektrik,Eskişehir,İç Anadolu,Beko,B,90
+P164,Özdemir Elektrik,Kayseri,İç Anadolu,Beko,B,60
+P165,Ateş Beyaz Eşya,Antalya,Akdeniz,Arçelik,C,60
+P166,Aydın Elektrik,Hatay,Akdeniz,Beko,B,90
+P167,Doğan Elektrik,Mersin,Akdeniz,Arçelik,C,90
+P168,Çelik Elektrik,Mersin,Akdeniz,Beko,C,90
+P169,Yılmaz Dayanıklı Tüketim,Mersin,Akdeniz,Arçelik,A,90
+P170,Sarı Ticaret,Mersin,Akdeniz,Beko,C,90
+P171,Bulut Ticaret,Isparta,Akdeniz,Arçelik,B,120
+P172,Keskin Elektronik,Antalya,Akdeniz,Arçelik,C,60
+P173,Çetin Beyaz Eşya,Hatay,Akdeniz,Beko,C,90
+P174,Yıldırım Beyaz Eşya,Isparta,Akdeniz,Beko,C,90
+P175,Polat Ev Aletleri,Mersin,Akdeniz,Beko,A,60
+P176,Arslan Elektronik,Isparta,Akdeniz,Beko,B,60
+P177,Arslan Elektronik,Hatay,Akdeniz,Arçelik,C,120
+P178,Kaya Dayanıklı Tüketim,Mersin,Akdeniz,Arçelik,B,90
+P179,Ünal Elektrik,Adana,Akdeniz,Beko,C,60
+P180,Koç Elektronik,Antalya,Akdeniz,Beko,C,60
+P181,Arslan Elektrik,Hatay,Akdeniz,Beko,C,90
+P182,Özkan Elektronik,Adana,Akdeniz,Arçelik,A,120
+P183,Uçar Elektrik,Isparta,Akdeniz,Arçelik,B,90
+P184,Öztürk Ticaret,Antalya,Akdeniz,Beko,C,90
+P185,Turan Elektrik,Antalya,Akdeniz,Beko,C,60
+P186,Ünal Dayanıklı Tüketim,Adana,Akdeniz,Arçelik,B,60
+P187,Kılıç Elektronik,Hatay,Akdeniz,Beko,C,90
+P188,Tekin Dayanıklı Tüketim,Adana,Akdeniz,Beko,C,60
+P189,Bulut Ev Aletleri,Hatay,Akdeniz,Arçelik,A,90
+P190,Kaya Ev Aletleri,Isparta,Akdeniz,Beko,A,90
+P191,Aydın Ev Aletleri,Antalya,Akdeniz,Beko,C,90
+P192,Karaca Beyaz Eşya,Adana,Akdeniz,Arçelik,B,90
+P193,Işık Dayanıklı Tüketim,Adana,Akdeniz,Arçelik,A,60
+P194,Uçar Ticaret,Hatay,Akdeniz,Beko,A,60
+P195,Güler Elektrik,Adana,Akdeniz,Beko,B,60
+P196,Kurt Beyaz Eşya,Antalya,Akdeniz,Beko,A,120
+P197,Kurt Ticaret,Adana,Akdeniz,Arçelik,C,90
+P198,Bozkurt Ticaret,Hatay,Akdeniz,Beko,A,90
+P199,Kılıç Beyaz Eşya,Adana,Akdeniz,Arçelik,B,60
+P200,Keskin Dayanıklı Tüketim,Hatay,Akdeniz,Beko,B,90
+P201,Yıldırım Ticaret,Isparta,Akdeniz,Arçelik,C,60
+P202,Kılıç Ticaret,Isparta,Akdeniz,Arçelik,B,90
+P203,Şahin Beyaz Eşya,Adana,Akdeniz,Arçelik,A,60
+P204,Keskin Ev Aletleri,Isparta,Akdeniz,Arçelik,C,90
+P205,Yılmaz Dayanıklı Tüketim,Zonguldak,Karadeniz,Beko,B,60
+P206,Yıldız Ticaret,Zonguldak,Karadeniz,Arçelik,C,120
+P207,Aksoy Elektronik,Trabzon,Karadeniz,Beko,C,90
+P208,Avcı Beyaz Eşya,Samsun,Karadeniz,Arçelik,B,60
+P209,Kurt Elektronik,Samsun,Karadeniz,Beko,B,60
+P210,Polat Ev Aletleri,Trabzon,Karadeniz,Arçelik,B,60
+P211,Aslan Elektronik,Ordu,Karadeniz,Beko,C,60
+P212,Bulut Elektronik,Ordu,Karadeniz,Beko,B,90
+P213,Korkmaz Dayanıklı Tüketim,Zonguldak,Karadeniz,Beko,B,90
+P214,Ateş Dayanıklı Tüketim,Trabzon,Karadeniz,Beko,B,120
+P215,Güler Ev Aletleri,Rize,Karadeniz,Beko,B,90
+P216,Korkmaz Elektrik,Ordu,Karadeniz,Beko,C,60
+P217,Özkan Beyaz Eşya,Samsun,Karadeniz,Beko,A,120
+P218,Şahin Beyaz Eşya,Rize,Karadeniz,Beko,B,90
+P219,Yıldırım Elektronik,Zonguldak,Karadeniz,Arçelik,B,60
+P220,Kaya Ticaret,Ordu,Karadeniz,Arçelik,B,90
+P221,Yıldız Elektronik,Rize,Karadeniz,Arçelik,A,90
+P222,Uçar Elektronik,Rize,Karadeniz,Arçelik,C,60
+P223,Ünal Dayanıklı Tüketim,Rize,Karadeniz,Arçelik,B,60
+P224,Kılıç Ev Aletleri,Zonguldak,Karadeniz,Arçelik,B,120
+P225,Taş Ticaret,Zonguldak,Karadeniz,Arçelik,C,60
+P226,Güneş Ev Aletleri,Rize,Karadeniz,Arçelik,C,90
+P227,Yılmaz Ev Aletleri,Samsun,Karadeniz,Beko,C,90
+P228,Keskin Ticaret,Samsun,Karadeniz,Beko,C,60
+P229,Kurt Dayanıklı Tüketim,Rize,Karadeniz,Beko,C,60
+P230,Bozkurt Ev Aletleri,Ordu,Karadeniz,Arçelik,B,60
+P231,Kaya Elektronik,Rize,Karadeniz,Arçelik,B,120
+P232,Akın Dayanıklı Tüketim,Trabzon,Karadeniz,Beko,B,120
+P233,Ünal Dayanıklı Tüketim,Samsun,Karadeniz,Beko,A,120
+P234,Çelik Ev Aletleri,Zonguldak,Karadeniz,Beko,C,60
+P235,Ünal Elektronik,Trabzon,Karadeniz,Beko,C,90
+P236,Taş Elektrik,Trabzon,Karadeniz,Beko,C,90
+P237,Arslan Ticaret,Erzurum,Doğu Anadolu,Arçelik,C,60
+P238,Güler Dayanıklı Tüketim,Malatya,Doğu Anadolu,Arçelik,C,120
+P239,Kara Beyaz Eşya,Van,Doğu Anadolu,Beko,B,90
+P240,Turan Beyaz Eşya,Erzurum,Doğu Anadolu,Beko,A,90
+P241,Akın Dayanıklı Tüketim,Van,Doğu Anadolu,Beko,C,90
+P242,Özkan Dayanıklı Tüketim,Van,Doğu Anadolu,Beko,B,60
+P243,Arslan Elektronik,Malatya,Doğu Anadolu,Beko,B,60
+P244,Keskin Ev Aletleri,Elazığ,Doğu Anadolu,Beko,A,90
+P245,Akın Ticaret,Elazığ,Doğu Anadolu,Beko,B,90
+P246,Uçar Dayanıklı Tüketim,Malatya,Doğu Anadolu,Arçelik,A,90
+P247,Şimşek Elektronik,Malatya,Doğu Anadolu,Arçelik,B,90
+P248,Polat Ev Aletleri,Malatya,Doğu Anadolu,Beko,B,120
+P249,Işık Ev Aletleri,Van,Doğu Anadolu,Beko,A,90
+P250,Öztürk Ev Aletleri,Van,Doğu Anadolu,Arçelik,C,60
+P251,Karaca Elektronik,Erzurum,Doğu Anadolu,Arçelik,B,90
+P252,Çelik Ev Aletleri,Van,Doğu Anadolu,Arçelik,C,90
+P253,Aslan Dayanıklı Tüketim,Erzurum,Doğu Anadolu,Arçelik,C,90
+P254,Aydın Beyaz Eşya,Malatya,Doğu Anadolu,Beko,B,120
+P255,Ateş Ticaret,Elazığ,Doğu Anadolu,Arçelik,C,90
+P256,Yıldırım Elektrik,Van,Doğu Anadolu,Arçelik,B,60
+P257,Doğan Dayanıklı Tüketim,Şanlıurfa,Güneydoğu Anadolu,Arçelik,C,120
+P258,Keskin Dayanıklı Tüketim,Mardin,Güneydoğu Anadolu,Beko,B,120
+P259,Taş Ticaret,Diyarbakır,Güneydoğu Anadolu,Beko,B,90
+P260,Koç Elektronik,Diyarbakır,Güneydoğu Anadolu,Arçelik,B,60
+P261,Turan Beyaz Eşya,Diyarbakır,Güneydoğu Anadolu,Arçelik,B,120
+P262,Ateş Ev Aletleri,Gaziantep,Güneydoğu Anadolu,Beko,C,90
+P263,Yıldırım Dayanıklı Tüketim,Gaziantep,Güneydoğu Anadolu,Arçelik,B,90
+P264,Şimşek Elektrik,Şanlıurfa,Güneydoğu Anadolu,Arçelik,B,90
+P265,Özdemir Elektronik,Şanlıurfa,Güneydoğu Anadolu,Arçelik,C,60
+P266,Ateş Dayanıklı Tüketim,Diyarbakır,Güneydoğu Anadolu,Arçelik,C,60
+P267,Taş Beyaz Eşya,Şanlıurfa,Güneydoğu Anadolu,Beko,C,90
+P268,Aslan Dayanıklı Tüketim,Gaziantep,Güneydoğu Anadolu,Beko,A,60
+P269,Uçar Ev Aletleri,Mardin,Güneydoğu Anadolu,Beko,B,90
+P270,Sarı Elektrik,Gaziantep,Güneydoğu Anadolu,Arçelik,C,90
+P271,Polat Ev Aletleri,Diyarbakır,Güneydoğu Anadolu,Arçelik,B,60
+P272,Bozkurt Ev Aletleri,Şanlıurfa,Güneydoğu Anadolu,Arçelik,B,60
+P273,Kaya Elektronik,Diyarbakır,Güneydoğu Anadolu,Arçelik,C,90
+P274,Kara Beyaz Eşya,Gaziantep,Güneydoğu Anadolu,Arçelik,B,90
+P275,Aydın Elektronik,Gaziantep,Güneydoğu Anadolu,Arçelik,B,90
+P276,Kaya Elektronik,Mardin,Güneydoğu Anadolu,Arçelik,C,60
+P277,Tekin Beyaz Eşya,Şanlıurfa,Güneydoğu Anadolu,Arçelik,B,90
+P278,Aydın Ticaret,Şanlıurfa,Güneydoğu Anadolu,Arçelik,A,90
+P279,Uçar Elektronik,Diyarbakır,Güneydoğu Anadolu,Arçelik,C,120
+P280,Özdemir Elektrik,Şanlıurfa,Güneydoğu Anadolu,Arçelik,B,60

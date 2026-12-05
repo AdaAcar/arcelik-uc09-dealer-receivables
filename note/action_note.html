@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Use case 09 · Action model note</title>
+<style>
+  @page { size: A4; margin: 10mm 13mm 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 7.9pt/1.32 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif; color: #242424; }
+  header { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #d93835; padding-bottom: 7px; margin-bottom: 8px; }
+  header img { height: 26px; }
+  h1 { font-size: 14.5pt; margin: 0; font-weight: 600; }
+  .sub { color: #6e6e6e; font-size: 8.4pt; margin-top: 1px; }
+  h2 { font-size: 9.6pt; font-weight: 600; margin: 7px 0 3px; }
+  p { margin: 0 0 3px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; vertical-align: top; padding: 2px 8px 2px 0; border-bottom: 1px solid #e6e6e6; }
+  th { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .04em; color: #6e6e6e; font-weight: 600; }
+  td:first-child { white-space: nowrap; padding-right: 10px; }
+  .r { text-align: right; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  ul { margin: 0; padding-left: 14px; } li { margin-bottom: 2px; }
+  .muted { color: #6e6e6e; }
+  tr.hl td { font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/logo.png" alt="Arçelik">
+  <div><h1>Use case 09 · Extension: which collection action works, for whom</h1>
+  <div class="sub">Dashboard: Actions page, Best action column · code: train_models.py §9b, validate_referrals.py, robustness.py · dummy data plus one real dataset · numbers filled in by train_models.py</div></div>
+</header>
+
+<h2>Question</h2>
+<p>The risk model says who is likely to go 90+; it does not say whether an action changes that. This extension estimates, per dealer, the collection action (none, reminder call, limit freeze with a guarantee request, payment plan) with the lowest expected cost: chance of being 90+ three months later × bad debt (25% of the uncovered balance) + the action's cost (call ₺10k; freeze 20% of 3 months' orders × 18% margin; plan 2% of overdue + ₺10k).</p>
+
+<div class="two">
+<div>
+<h2>Data: a randomised pilot</h2>
+<p>Effects can only be measured where actions vary by chance. A separate invented network of 280 dealers (same behaviour, own seed) ran a pilot: each month from Feb 2025, every dealer with debt more than 30 days overdue was randomly given no action (40%) or one action (20% each). 2,047 decisions have an outcome. Keeping the pilot apart leaves the 140 dealers' history, and all phase 2 results, unchanged.</p>
+<h2>Method</h2>
+<p>Inputs: balance 90+, 61–90 and 31–90 days overdue, change in days late at payment, limit use, collateral cover. Train Feb–Oct 2025 (1,041), test Feb–Jul 2026 (661), used once. A T-learner (one logistic regression per action) beat a pooled S-learner on a dealer split of the training months (₺87k against ₺117k per decision). Policy costs are doubly robust estimates, unbiased because the pilot's chances are known; intervals from a bootstrap over dealers.</p>
+</div>
+<div>
+<h2>Real-data check (Bryan, Karlan and Zinman, Referrals)</h2>
+<p>A South African lender randomly gave some borrowers' referrers a bonus if the loan was repaid: a peer pushing for repayment. Same tools on the 239 referred loans (28 defaults): default 17.1% without the push, 7.0% with it, -10.1 pp (90% interval -16.9 to -2.8 pp). Targeting it person by person failed: the model's top half defaulted 18.3%, a random half 11.7%, everyone pushed 7.0%. Lesson: the average effect is real, but a few hundred cases cannot support per-person targeting. The pilot's plan effect (a similar relative cut) and weak reminders match the published trials.</p>
+</div>
+</div>
+
+<h2>Result on the pilot's test months (cost per decision)</h2>
+<table>
+  <tr><th>Policy</th><th class="r">This draw</th><th>Note</th></tr>
+  <tr><td>Freeze everyone</td><td class="r">₺1.2M</td><td>Lost margin far exceeds the bad debt it prevents</td></tr>
+  <tr><td>Call everyone</td><td class="r">₺512k</td><td>Calls cost little but do not stop 90+</td></tr>
+  <tr><td>Segment-style rule</td><td class="r">₺510k</td><td>Plan if 90+, freeze if paying later, call if 31–90 days overdue</td></tr>
+  <tr><td>No action</td><td class="r">₺358k</td><td></td></tr>
+  <tr><td>Plan for everyone</td><td class="r">₺219k</td><td>Best simple policy</td></tr>
+  <tr class="hl"><td>Model</td><td class="r">₺202k</td><td>43% below no action, 60% below the rule; against a plan for everyone ₺16k (90% interval ₺-24k to ₺51k), with plans for 38% of decisions</td></tr>
+</table>
+<p class="muted">Across 20 other random draws: model ÷ plan for everyone 0.93 (0.84–1.18), better in 15 of 20; ÷ no action 0.52; ÷ segment rule 0.58.</p>
+
+<div class="two">
+<div>
+<h2>What the pilot shows</h2>
+<ul>
+  <li>Only payment plans move 90+ within three months: dealers already 90+ stay 90+ 69% of the time with no action, 21% with a plan; calls (69%) and freezes (64%) barely change it.</li>
+  <li>Debt 61–90 days overdue: a plan cuts the 90+ rate from 15% to 2%. Earlier-stage dealers rarely reach 90+ whatever is done.</li>
+  <li>So the segment actions for Steady late payers (calls) and Slipping (freeze) protect relationships but not against 90+.</li>
+</ul>
+</div>
+<div>
+<h2>Limits</h2>
+<ul>
+  <li>Predicted gains hold up out of sample for plans (top third -19 pp observed against -36 pp predicted), not for calls or freezes.</li>
+  <li>The value over a plan for everyone hinges on costs: 0.36–1.16 × its cost as the loss rate and plan cost are halved or doubled.</li>
+  <li>The 140 dealers are assumed to respond like the pilot network. A real pilot needs the same random draw, a few hundred decisions per action, a logged chance for each decision, and outcomes beyond 90+ (cash, sales retained).</li>
+</ul>
+</div>
+</div>
+</body>
+</html>

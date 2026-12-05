@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Use case 09 · Model note</title>
+<style>
+  @page { size: A4; margin: 10mm 13mm 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 7.9pt/1.32 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif; color: #242424; }
+  header { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #d93835; padding-bottom: 7px; margin-bottom: 8px; }
+  header img { height: 26px; }
+  h1 { font-size: 14.5pt; margin: 0; font-weight: 600; }
+  .sub { color: #6e6e6e; font-size: 8.4pt; margin-top: 1px; }
+  h2 { font-size: 9.6pt; font-weight: 600; margin: 7px 0 3px; }
+  p { margin: 0 0 3px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; vertical-align: top; padding: 2px 8px 2px 0; border-bottom: 1px solid #e6e6e6; }
+  th { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .04em; color: #6e6e6e; font-weight: 600; }
+  td:first-child { white-space: nowrap; padding-right: 10px; }
+  .r { text-align: right; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  ul { margin: 0; padding-left: 14px; } li { margin-bottom: 2px; }
+  .muted { color: #6e6e6e; }
+  tr.hl td { font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/logo.png" alt="Arçelik">
+  <div><h1>Use case 09 · Phase 2 model note</h1>
+  <div class="sub">Dashboard: Dealer_Receivables_Watch.html (Model and Segments pages) · code: train_models.py, robustness.py · dummy data, course assignment · numbers filled in by train_models.py</div></div>
+</header>
+
+<h2>What we predict and why it matters</h2>
+<p>The chance that a dealer goes 90+ days overdue (more than 2% of its balance over 90 days past due) at any month-end in the next 3 months, scored at every month-end for every dealer not already 90+. Once debt is 90+ days late, collection slows and write-offs start; three months' notice is enough to tighten the limit, ask for a guarantee or agree a plan first. The score sits next to the phase 1 rules on Overview, Flags, Dealers and Dealer detail; the action list is ranked by bad debt at stake (chance × balance not covered by collateral).</p>
+
+<div class="two">
+<div>
+<h2>Features (all known at the month-end)</h2>
+<p>Payment history: change in days late at payment against the 3 months before, days late at payment, share of payments made in parts, balance 31–90 and 61–90 days overdue, 90+ in the last 6 months. DSO trend: change over 3 months. Limit use: level and 3-month change. Also collateral ÷ balance, orders blocked, change in sales. Dropped: the collections log (written after flags fire, so known only after the outcome); tier, region and terms (no gain once behaviour is known).</p>
+<h2>Method</h2>
+<p>Test months set aside first: Feb–Jul 2026 ({{n_test}} dealer-months, {{pos_test}} went 90+), used once. Train: Feb–Oct 2025 ({{n_train}}, {{pos_train}} went 90+); Nov 2025–Jan 2026 dropped because their outcomes run into the test months. Never shuffled. {{chosen}} chosen over gradient boosting on time-series validation (average precision {{cv_lr}} against {{cv_gb}}). {{calib}} Not refit after the test.</p>
+</div>
+<div>
+<h2>Threshold from costs, not 0.5</h2>
+<p>Miss: bad debt early action would have prevented, 25% of the uncovered balance of an average dealer that went 90+ = {{miss}}. False alarm: margin on orders held back, 20% of 3 months' sales × 18% = {{fa}}. A true alarm costs no sales (those orders get blocked anyway). Act when chance ≥ false alarm ÷ (false alarm + miss) = {{thr}}; both costs can be changed on the Model page. Halving or doubling the loss rate and held-back share keeps the model at {{sens_lo}}–{{sens_hi}} × the best simple approach's cost.</p>
+<h2>Main drivers</h2>
+<p>By drop in average precision when shuffled (median, stayed fine → went 90+): {{drivers}}. DSO trend adds nothing once these are in.</p>
+</div>
+</div>
+
+<h2>Test result against the baseline (phase 1 rules), Feb to Jul 2026</h2>
+<table>
+  <tr><th>Approach</th><th class="r">Caught of {{pos_test}}</th><th class="r">False alarms</th><th class="r">Cost</th><th class="r">ROC AUC</th><th>New 90+ dealers warned ahead</th></tr>
+  <tr><td>No action</td><td class="r">0</td><td class="r">0</td><td class="r">{{none_cost}}</td><td class="r">–</td><td>–</td></tr>
+  <tr><td>Rule: Act (2+ flags)</td><td class="r">{{act_tp}}</td><td class="r">{{act_fp}}</td><td class="r">{{act_cost}}</td><td class="r">{{auc_rule}}</td><td>{{warn_act}}</td></tr>
+  <tr><td>Rule: any flag</td><td class="r">{{any_tp}}</td><td class="r">{{any_fp}}</td><td class="r">{{any_cost}}</td><td class="r">{{auc_rule}}</td><td>{{warn_any}}</td></tr>
+  <tr class="hl"><td>Model at {{thr}}</td><td class="r">{{model_tp}}</td><td class="r">{{model_fp}}</td><td class="r">{{model_cost}}</td><td class="r">{{auc_model}}</td><td>{{warn_model}}</td></tr>
+</table>
+<p class="muted">The model costs {{ratio_act}} of the Act rule. Across {{rb_n}} other random draws of the data it beat the best simple approach in {{rb_beats}}, at a median {{rb_act}} of the Act rule's cost (AUC {{rb_auc}} against {{rb_auc_rule}}).</p>
+
+<h2>Segments (k-means on 12 months of payment behaviour, Nov 2025 to Oct 2026)</h2>
+<p>Six measures: days late at payment, change over the year, spread of lateness, payments in parts, 90+ share, limit use. k = 4: the elbow bends at four; the silhouette is nearly flat from four ({{sil4}}) to {{silbest_k}} ({{silbest}}), and across other draws it picked four only {{rb_k4}} of {{rb_n}} times, so four is a business choice: one collection strategy per segment.</p>
+<table>
+  <tr><th>Segment</th><th class="r">Dealers</th><th class="r">Balance</th><th>Profile</th><th>Action</th></tr>
+{{seg_rows}}
+</table>
+
+<div class="two">
+<div>
+<h2>Relationships built into the dummy data, and found</h2>
+<ul>
+  <li>Hidden payment patterns (on time, slow, improving, deteriorating, distressed): {{dist_chronic}} distressed dealers land in Chronic arrears, {{det_slip}} deteriorating in Slipping (adjusted Rand {{ari}}).</li>
+  <li>Cash squeezes (3–6 months of paying later while still ordering; likelier for tier C, the east, Jan–Mar) push debt through 31–60 and 61–90 before 90+: the model's top drivers.</li>
+  <li>Stressed dealers keep ordering (limit use rises) and lose guarantee renewals (collateral cover falls): both are drivers.</li>
+</ul>
+</div>
+<div>
+<h2>Where it goes wrong, and limits</h2>
+<ul>
+  <li>{{n_miss}} misses ({{miss3}} went 90+ three months out, before lateness showed); {{n_false}} false alarms, {{fp_near}} of which did build 90+ debt just under the 2% line.</li>
+  <li>Rescaling fixed the over-confident top (scores above 40%: {{raw_pred}} predicted, {{raw_obs}} true before; {{top_pred}} and {{top_obs}} after) but flags fewer dealers: far fewer false alarms, more misses. It won on the training months in {{rb_cal}} of {{rb_n}} draws.</li>
+  <li>A threshold per dealer (own costs) gave {{pd_model}} against {{pd_flat}} here, but only {{rb_pd}} × across draws: not reliably better.</li>
+  <li>Dummy data with built-in patterns: real collections models reach AUC 0.77–0.84 (Wang and Zhou 2024), not 0.98. Retrain and re-cost on real ERP data.</li>
+</ul>
+</div>
+</div>
+</body>
+</html>

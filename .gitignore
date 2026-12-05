@@ -2,3 +2,6 @@ dist/
 .DS_Store
 .app.check.js
 __pycache__/
+.venv/
+.seeds/
+external/

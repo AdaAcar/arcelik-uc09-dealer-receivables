@@ -1,0 +1,74 @@
+rows  train 1102 (60 pos)  test 722 (42 pos)  embargo 363  score 356
+cv  Logistic regression, C=0.3   avg precision 0.872
+cv  Logistic regression, C=1     avg precision 0.878
+cv  Gradient boosting            avg precision 0.830
+chosen: Logistic regression, C=1
+calibration check (train months): Brier raw 0.0139, rescaled 0.0105 -> rescale
+cost of a miss ₺1,680,000  cost of a false alarm ₺660,000  threshold 0.282
+test  ROC AUC model 0.977 vs rule 0.826 · avg precision model 0.737 vs rule 0.243 (base rate 0.058)
+test  No action              cost ₺  70.6M  caught   0/42  false alarms   0  flagged 0
+test  Rule: Act (2+ flags)   cost ₺  62.6M  caught  13/42  false alarms  21  flagged 34
+test  Rule: any flag         cost ₺  85.7M  caught  33/42  false alarms 107  flagged 140
+test  Model                  cost ₺  29.8M  caught  27/42  false alarms   7  flagged 34
+dealers newly 90+ in Mar-Jul 2026 warned ahead: {'model': '14/19', 'act': '9/19', 'any': '17/19'}
+per-dealer costs  No action                    ₺ 113.8M
+per-dealer costs  Rule: Act (2+ flags)         ₺  90.1M
+per-dealer costs  Rule: any flag               ₺ 110.7M
+per-dealer costs  Model, one threshold         ₺  50.1M
+per-dealer costs  Model, threshold per dealer  ₺  37.9M
+sensitivity (loss rate, hold share): model ÷ best simple approach (0.125,0.1) 0.49  (0.125,0.2) 0.59  (0.125,0.4) 0.82  (0.25,0.1) 0.43  (0.25,0.2) 0.49  (0.25,0.4) 0.59  (0.5,0.1) 0.46  (0.5,0.2) 0.43  (0.5,0.4) 0.49
+drivers: share_61_90 0.116 (0.00→0.05, coef +0.79), pay_late_chg 0.105 (-0.03→24.45, coef +0.95), share_31_90 0.045 (0.00→0.23, coef +0.63), limit_use 0.039 (0.59→0.97, coef +0.81), collateral_cover 0.015 (0.89→0.53, coef -0.63), partial_share_6m 0.012 (0.30→0.49, coef -0.50), sales_chg3 0.006 (0.05→-0.10, coef +0.13), limit_use_chg3 0.004 (0.00→0.11, coef -0.21), orders_blocked_share 0.003 (0.00→0.40, coef +0.14), pay_late_3m 0.001 (3.19→55.11, coef +0.25), had_90p_6m 0.001 (0.00→0.00, coef -0.09), dso_chg3 0.000 (0.30→34.35, coef +0.00)
+k=2  inertia   487.3  silhouette 0.424
+k=3  inertia   280.2  silhouette 0.492
+k=4  inertia   201.4  silhouette 0.515
+k=5  inertia   167.9  silhouette 0.502
+k=6  inertia   133.7  silhouette 0.528
+k=7  inertia   117.1  silhouette 0.532
+k=8  inertia   106.6  silhouette 0.493
+segments vs built-in profiles: adjusted Rand 0.53
+profile             deteriorating  distressed  improving  reliable  slow
+segment                                                                 
+Chronic arrears                 1          14          0         1     1
+Pays on time                    0           0          6        53     0
+Slipping                       19           0          0         4     3
+Steady late payers              0           0          3        11    24
+Pays on time         n= 59  balance ₺  1392M  days late   1.2  trend  +0.1  90+ 0.0%
+Steady late payers   n= 38  balance ₺  1037M  days late  29.4  trend  -4.8  90+ 0.5%
+Slipping             n= 26  balance ₺  1255M  days late  35.7  trend +48.5  90+ 0.4%
+Chronic arrears      n= 17  balance ₺   295M  days late  83.6  trend  -4.7  90+ 23.2%
+pilot decisions with an outcome: 2047 (train 1041, test 661); none 827, call 387, freeze 411, plan 422
+action cv  T-learner (one model per action)                 cost per decision ₺87k
+action cv  S-learner (one model with action interactions)   cost per decision ₺117k
+action learner: T-learner (one model per action)
+action test  No action          cost per decision ₺358k
+action test  Call everyone      cost per decision ₺512k
+action test  Freeze everyone    cost per decision ₺1,188k
+action test  Plan for everyone  cost per decision ₺219k
+action test  Segment-style rule cost per decision ₺510k
+action test  Model              cost per decision ₺202k
+model's action mix on test: {'none': 0.52, 'call': 0.1, 'freeze': 0.0, 'plan': 0.38}
+model saves ₺16k per decision vs Plan for everyone (90% interval ₺-24k to ₺51k)
+uplift by third (predicted, observed): [('call', 0, -0.028, 0.009), ('call', 1, -0.001, 0.019), ('call', 2, 0.071, -0.041), ('freeze', 0, -0.02, 0.002), ('freeze', 1, 0.001, 0.04), ('freeze', 2, 0.07, -0.008), ('plan', 0, 0.001, 0.031), ('plan', 1, 0.03, 0.036), ('plan', 2, 0.359, 0.185)]
+pilot Earlier stage        90+ in 3 months: none 0.03 (n=637)  call 0.03 (n=310)  freeze 0.03 (n=311)  plan 0.00 (n=325)
+pilot 61–90 days overdue   90+ in 3 months: none 0.15 (n=82)  call 0.21 (n=29)  freeze 0.17 (n=41)  plan 0.02 (n=45)
+pilot Already 90+          90+ in 3 months: none 0.69 (n=108)  call 0.69 (n=48)  freeze 0.64 (n=59)  plan 0.21 (n=52)
+test picks by hidden profile:
+ col_0          call  freeze  none  plan
+row_0                                  
+deteriorating    18       0    38    55
+distressed        6       1     8   113
+improving         7       0    15     3
+reliable         20       0   181    15
+slow             15       0   101    65
+Oct 2026 recommendations, 140 dealers: {'none': 37, 'call': 7, 'freeze': 0, 'plan': 48} by segment:
+ col_0               call  none  plan
+row_0                               
+Chronic arrears        0     0    17
+Pays on time           1    21     0
+Slipping               3     2    20
+Steady late payers     3    14    11
+action sensitivity (loss, plan cost): model ÷ plan for everyone (0.125,0.01) 0.90  (0.125,0.02) 0.62  (0.125,0.05) 0.36  (0.25,0.01) 1.04  (0.25,0.02) 0.92  (0.25,0.05) 0.58  (0.5,0.01) 1.16  (0.5,0.02) 1.04  (0.5,0.05) 0.83
+misses by months ahead {1: 4, 2: 4, 3: 7}; false alarms with some 90+ debt that stayed under 2%: 4/7; with limit use over 90%: 6
+wrote model.js, data/model_features.csv, data/dealer_segments.csv, dealer_month.csv (+3 columns)
+filled model_note.tmpl.html
+filled action_note.tmpl.html
