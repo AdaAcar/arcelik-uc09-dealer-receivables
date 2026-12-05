@@ -222,6 +222,8 @@ th .help { width: 16px; height: 16px; margin-left: 6px; font-size: 10px; vertica
 #tip.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #tip { transition: none; } }
 
+.foot { padding-block: 0 40px; font-size: var(--fs-xs); color: var(--muted); }
+
 /* first-visit invitation to the tour */
 #welcome { position: fixed; right: 24px; bottom: 24px; z-index: 40; width: min(340px, calc(100vw - 32px)); background: var(--surface); color: var(--ink);
   border: 1px solid var(--line-2); border-left: 4px solid var(--brand); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); padding: 18px 44px 18px 20px; display: grid; gap: 6px;
@@ -306,6 +308,7 @@ th .help { width: 16px; height: 16px; margin-left: 6px; font-size: 10px; vertica
 </div>
 
 <main class="wrap" id="main"></main>
+<footer class="wrap foot">Student course project for Arçelik use case 09. Not affiliated with or endorsed by Arçelik A.Ş. All data is invented.</footer>
 <div id="tip" role="tooltip"></div>
 <div id="welcome" role="dialog" aria-labelledby="welcome-title" aria-describedby="welcome-text" hidden>
   <h3 id="welcome-title">New here? 👋</h3>

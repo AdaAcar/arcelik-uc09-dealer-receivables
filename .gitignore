@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 .seeds/
 external/
+site/.vercel/
+.vercel/

@@ -16,3 +16,15 @@ head = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta
 i = html.index("</style>") + len("</style>")
 (here / "Dealer_Receivables_Watch.html").write_text(head + html[:i] + "\n</head>\n<body>\n" + html[i:] + "\n</body>\n</html>\n", encoding="utf-8")
 print("ok")
+
+# public website copy (site/index.html, deployed with Vercel): no company logo or wordmark, so the page cannot be
+# mistaken for an official Arçelik site; the footer says it is a student project
+import re
+site = (here / "Dealer_Receivables_Watch.html").read_text(encoding="utf-8")
+site = re.sub(r'\s*<img class="logo (lt|dk)"[^>]*>', "", site)
+site = re.sub(r'\s*<span class="wordmark"[^>]*>[^<]*</span>', "", site)
+site = site.replace("</style>", ".titles{border-left:0!important;padding-left:0!important}</style>", 1)
+site = site.replace("<title>Dealer Receivables Watch</title>", "<title>Dealer Receivables Watch · course project</title>")
+(here / "site").mkdir(exist_ok=True)
+(here / "site" / "index.html").write_text(site, encoding="utf-8")
+print("site/index.html")
