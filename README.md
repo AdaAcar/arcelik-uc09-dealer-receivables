@@ -6,6 +6,18 @@ An early-warning dashboard for dealer credit and receivables: which dealers are 
 
 **Phase 2** adds two scikit-learn models: a risk score (chance a dealer goes 90+ days overdue within 3 months), shown next to the phase 1 rules, with a threshold set from the cost of a bad debt against lost sales; and four payment-behaviour segments, each with one collection action. On held-out months (Feb–Jul 2026) the model costs ₺31M against ₺63M for the best phase 1 rule. An extension adds an action model (T-learner) trained on a randomised collections pilot in a separate 280-dealer network: it picks the cheapest effective action per dealer and costs 43% less than doing nothing. Phase 1 as handed in is tagged `phase-1`.
 
+**Phase 3** adds a chat with Çelik, Arçelik's robot mascot (`assets/celik.png`, cropped from the company's 2025 relaunch video thumbnail): click the face at the bottom right. Claude picks from five tools (`agent/tools.js`) that read the dashboard's data and run the phase 2 risk model; each answer lists the tool calls and results behind it.
+
+```
+npm install
+cp .env.example .env     # add an Anthropic API key; .env is never committed
+npm run check            # tools against the CSVs and phase 2 scores, no key needed
+npm run dev              # http://localhost:3000
+npm run questions        # the 10 test questions; fills note/agent_note.html
+```
+
+Hosting: Vercel (`npx vercel deploy --prod`), with `ANTHROPIC_API_KEY` set as an environment variable there. The GitHub Pages and offline copies have no server, so Çelik does not answer in them.
+
 - **Website:** https://adaacar.github.io/arcelik-uc09-dealer-receivables/ (GitHub Pages; logo-free public copy)
 - **Live copy:** https://claude.ai/artifact/B4PadJtNYHR8RX53cXUydG
 - **Offline copy:** open `Dealer_Receivables_Watch.html` in any browser.

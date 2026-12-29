@@ -1,0 +1,11 @@
+.env*
+/data
+/note
+/screenshots
+/assets
+/site
+/tools
+/external
+/dist
+/.venv
+/*.py

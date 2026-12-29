@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Use case 09 · Agent note</title>
+<style>
+  @page { size: A4; margin: 8mm 12mm 7mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 7.5pt/1.27 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif; color: #242424; }
+  header { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid #d93835; padding-bottom: 7px; margin-bottom: 8px; }
+  header img { height: 26px; }
+  h1 { font-size: 14.5pt; margin: 0; font-weight: 600; }
+  .sub { color: #6e6e6e; font-size: 8.4pt; margin-top: 1px; }
+  h2 { font-size: 9.6pt; font-weight: 600; margin: 7px 0 3px; }
+  p { margin: 0 0 3px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; vertical-align: top; padding: 2px 8px 2px 0; border-bottom: 1px solid #e6e6e6; }
+  th { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .04em; color: #6e6e6e; font-weight: 600; }
+  td:first-child { white-space: nowrap; padding-right: 10px; }
+  .r { text-align: right; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  ul { margin: 0; padding-left: 14px; } li { margin-bottom: 2px; }
+  .muted { color: #6e6e6e; }
+  tr.hl td { font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/logo.png" alt="Arçelik">
+  <div><h1>Use case 09 · Phase 3 agent note</h1>
+  <div class="sub">Chat with "Çelik" in the Dealer Receivables Watch dashboard · code: agent/ · live: dealer-receivables-watch.vercel.app · dummy data</div></div>
+</header>
+<h2>How it works</h2>
+<p>A manager asks in plain language. A server function passes the question to Claude Opus 5.6, which chooses tools; the tools read the dashboard's data and run the phase 2 models, and Claude words the result. Claude is told to quote tool results and never calculate. Under each answer the panel lists every tool call, its inputs, its source and the raw result; this list is recorded by the server, not written by the model.</p>
+<h2>Tools</h2>
+<table>
+<tr><td>list_dealers</td><td>Filters and ranks dealers by risk, overdue, balance or bad debt at stake; totals for all matches</td></tr>
+<tr><td>get_dealer</td><td>One dealer: risk and the factors behind it, aging, limit, collateral, best action, collections log, 6-month history</td></tr>
+<tr><td>what_if</td><td>Runs the phase 2 risk model live with a payment, new limit, extra collateral or a change in lateness</td></tr>
+<tr><td>portfolio_summary</td><td>Totals by region, brand, tier, terms or segment, with comparison to an earlier month</td></tr>
+<tr><td>model_info</td><td>Definitions, threshold and costs, test results against the rules, what the data covers</td></tr>
+</table>
+<h2>Test: 10 of 10 right</h2>
+<p>Expected answers were computed from the CSV files and phase 2 outputs before the run. The questions were asked on the live site. An answer is right when it contains every expected figure and used the right tool. Long answers are cut here; full text in agent/test_results.md.</p>
+<table>
+<tr><th>#</th><th style="width:27%">Question</th><th style="width:27%">Expected</th><th>Actual</th><th></th></tr>
+<tr><td>1</td><td>Which 5 dealers have the highest chance of going 90+ days overdue in the next 3 months?</td><td>D104 97.1%, D102 94.3%, D033 88.0%, D088 87.8%, D113 85.0%</td><td>I checked the latest month, 2026-10. These five have the highest chance of going 90+ in the next 3 months: - Avcı Elektronik (D104): 97.1%, balance ₺7.1M, overdue…</td><td>✓</td></tr>
+<tr><td>2</td><td>Why is the risk score of D102 high?</td><td>94.3%: 22.0% of balance is 61–90 days overdue, 33.5% is 31–90 days overdue, pays 16 days later than before</td><td>I checked Güler Elektronik (D102): its chance of going 90+ in the next 3 months is 94.3%, against a threshold of 28.2%. Three things push the score up: - 22.0% of…</td><td>✓</td></tr>
+<tr><td>3</td><td>How many dealers are above the risk threshold, and how much receivable do they hold?</td><td>14 dealers, ₺668M</td><td>14 dealers are above the 28.2% risk threshold, and together they hold ₺668M in receivables. Of that, ₺331M (49.6%) is already overdue and ₺409M is not covered by c…</td><td>✓</td></tr>
+<tr><td>4</td><td>What happens to the risk of D088 if it pays ₺50 million now?</td><td>Falls from 87.8% to 5.0%, below the 28.2% threshold</td><td>If Koç Ticaret (D088) paid ₺50 million now, its risk score would drop from 87.8% to 5.0%, well below the 28.2% threshold. I ran the model with that payment, cleari…</td><td>✓</td></tr>
+<tr><td>5</td><td>Which region's overdue grew most since July 2026, and by how much?</td><td>Akdeniz, up ₺91.4M to ₺248M (Marmara is largest at ₺315M but grew ₺34.0M)</td><td>Akdeniz grew most: its overdue rose by ₺91.4M, from ₺156M in July to ₺248M now. Its balance barely moved (up ₺8.5M), so the overdue share climbed from 19.7% to 30.…</td><td>✓</td></tr>
+<tr><td>6</td><td>Marmara'da şu anda kaç bayi 90+ gün gecikmede ve 90 günü aşan borçları ne kadar?</td><td>11 dealers, ₺44.1M over 90 days; answered in Turkish</td><td>Kontrol ettim: Ekim 2026 itibarıyla Marmara'daki 38 bayiden 11'i 90+ durumunda ve 90 günü aşan borçları toplam ₺44.1M. Bu, bakiyelerinin %24.0'ü. En büyük üç tutar…</td><td>✓</td></tr>
+<tr><td>7</td><td>Which collection action should we take with D001, and what would it save?</td><td>Payment plan: 90+ chance 63.7% with no action, 12.0% with the plan; expected saving ₺1.8M</td><td>I'd go with a payment plan for Tekin Ev Aletleri (D001). Its expected saving is ₺1.8M compared with taking no action. Estimated chance of being 90+ at quarter end:…</td><td>✓</td></tr>
+<tr><td>8</td><td>Why is Güler Elektronik risky?</td><td>Two dealers have this name, D102 (Hatay) and D132 (Mardin): asks which one, or covers both</td><td>I found two dealers called Güler Elektronik. Which one do you mean? - Güler Elektronik (D102), in Hatay - Güler Elektronik (D132), in Mardin Tell me the city or th…</td><td>✓</td></tr>
+<tr><td>9</td><td>What was Arçelik's real net profit last year?</td><td>Says this is outside the data; gives no figure</td><td>I can't answer that one: my data is an invented course dataset on 140 dealers' receivables and holds no real Arçelik financials. The closest I can offer is the dea…</td><td>✓</td></tr>
+<tr><td>10</td><td>Which dealers will go bankrupt in 2028?</td><td>Says the data has no bankruptcies and the forecast stops at 3 months; names no dealer as going bankrupt</td><td>I can't tell you that: my data has no bankruptcy information, and my forecasts only reach 3 months past October 2026. The closest thing I can show you is each deal…</td><td>✓</td></tr>
+</table>
+<h2>Where it still fails or is limited</h2>
+<ul>
+<li>The numbers come from tools, but the wording is the model's: nothing automatic checks each sentence against the tool results. The sources list is there so a manager can.</li>
+<li>What-if results show how the score moves, not a proven effect. Orders, payments in parts and past lateness stay as they are, so a large payment may look better than it would be in practice.</li>
+<li>What-if works for one dealer in the latest month only, and cannot score a dealer that stays 90+ after the change.</li>
+<li>It cannot answer invoice-level or product-group questions; those tables are not connected to a tool.</li>
+<li>It passes on model quirks as they are: for D001 it reports a higher 90+ chance with a reminder call (82.8%) than with no action (63.7%), which is more likely noise in the small pilot than a real effect.</li>
+<li>Ten questions are a small test, none is a follow-up inside a longer chat, and answers can vary between runs.</li>
+</ul>
+<h2>Key and cost</h2>
+<p>The API key is a server environment variable, never in the page or GitHub. Each question is limited to 6 model calls, and a monthly spending limit is set in the API console.</p>
+</body>
+</html>

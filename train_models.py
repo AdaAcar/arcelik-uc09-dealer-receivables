@@ -528,6 +528,16 @@ bundle = dict(
              mine=[{f: round(float(seg.at[d, f]), 3) for f in SEGF} for d in dealers.dealer_id]),
 )
 (HERE / "model.js").write_text("window.MODEL=" + json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + ";", encoding="utf-8")
+# phase 3: the fitted risk model as plain numbers, so the chat agent (agent/tools.js) can run it for what-if cases
+if best.startswith("Logistic"):
+    r5 = lambda v: [round(float(x), 6) for x in v]
+    last = dm.index[dm.t == dm.t.max()]
+    (HERE / "agent").mkdir(exist_ok=True)
+    (HERE / "agent" / "risk_model.json").write_text(json.dumps(dict(
+        month=months[-1], features=FEATS, mean=[float(v) for v in model[0].mean_], scale=[float(v) for v in model[0].scale_],
+        coef=[float(v) for v in model[-1].coef_[0]], intercept=float(model[-1].intercept_[0]),
+        platt=[float(platt.coef_[0][0]), float(platt.intercept_[0])] if CALIBRATE else None,
+        x={dm.dealer_id[i]: r5(X.loc[i, FEATS]) for i in last}), separators=(",", ":")), encoding="utf-8")
 print("wrote model.js, data/model_features.csv, data/dealer_segments.csv, dealer_month.csv (+3 columns)")
 
 # ---------- 11. fill the one-page notes from this run, so their numbers cannot drift ----------

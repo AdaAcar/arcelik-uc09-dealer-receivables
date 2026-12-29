@@ -252,6 +252,46 @@ th .help { width: 16px; height: 16px; margin-left: 6px; font-size: 10px; vertica
 .costin input { background: var(--field); border: 1px solid var(--line-2); border-bottom-color: var(--field-line); padding: 7px 10px; width: 130px; font-size: var(--fs-b); }
 .cm td, .cm th { text-align: right; } .cm td:first-child, .cm th:first-child { text-align: left; }
 .cm td.hit { color: var(--good-ink); } .cm td.err { color: var(--crit-ink); }
+
+/* phase 3: chat panel */
+#ask-open { position: fixed; right: 24px; bottom: 24px; z-index: 39; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; cursor: pointer; }
+#ask-open[hidden] { display: none; }
+#ask-open span { background: var(--surface); border: 1px solid var(--line-2); box-shadow: 0 4px 16px rgba(0, 0, 0, .18); padding: 7px 12px; font-size: var(--fs-s); }
+.face { flex: none; display: block; object-fit: cover; border-radius: 50%; background: var(--surface); border: 2px solid var(--brand); padding: 3px; }
+#ask-open .face { width: 84px; height: 84px; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); transition: transform .15s; }
+#ask-open:hover .face { transform: scale(1.06); }
+.chat-head .face { width: 48px; height: 48px; padding: 3px; }
+@media (prefers-reduced-motion: reduce) { #ask-open .face { transition: none; } }
+#welcome { bottom: 124px; }
+#chat { position: fixed; top: 0; right: 0; bottom: 0; z-index: 45; width: min(440px, 100vw); background: var(--surface); color: var(--ink); border-left: 1px solid var(--line-2); box-shadow: -8px 0 24px rgba(0, 0, 0, .18); display: flex; flex-direction: column; }
+#chat[hidden] { display: none; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.chat-head div { flex: 1; min-width: 0; }
+.chat-head h2 { font-size: var(--fs-l); line-height: 1.3; }
+.chat-head p { font-size: var(--fs-xs); color: var(--muted); }
+.msg.a { align-self: flex-start; }
+.chat-head .linkbtn { padding: 4px 0; font-size: var(--fs-s); }
+#chat-x { width: 32px; height: 32px; border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+#chat-x:hover { color: var(--ink); }
+#chat-log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; overscroll-behavior: contain; }
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.q { align-self: flex-end; max-width: 85%; background: var(--bg); border: 1px solid var(--line); padding: 8px 12px; }
+.msg.err { color: var(--crit-ink); }
+.msg.wait { color: var(--muted); }
+.msg .dl { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.src { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; font-size: var(--fs-s); color: var(--ink-2); white-space: normal; }
+.src p { font-size: var(--fs-xs); color: var(--muted); }
+.src summary { cursor: pointer; margin-top: 4px; }
+.src pre { margin: 6px 0; padding: 8px; background: var(--bg); font-size: var(--fs-xs); max-height: 220px; overflow: auto; white-space: pre-wrap; }
+.chat-try { display: grid; gap: 8px; }
+.chat-try button { text-align: left; background: none; border: 1px solid var(--line-2); padding: 8px 12px; cursor: pointer; }
+.chat-try button:hover { border-color: var(--ink); }
+#chat-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 14px 20px 18px; border-top: 1px solid var(--line); }
+#chat-form label { grid-column: 1 / -1; font-size: var(--fs-s); color: var(--ink-2); }
+#chat-form input { min-width: 0; background: var(--field); border: 1px solid var(--line-2); border-bottom-color: var(--field-line); padding: 8px 10px; }
+#chat-form button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 600px) { #ask-open { right: 16px; bottom: 16px; } #welcome { bottom: 116px; } }
+@media print { #ask-open, #chat { display: none; } }
 </style>
 
 <header class="wrap">
@@ -307,6 +347,12 @@ th .help { width: 16px; height: 16px; margin-left: 6px; font-size: 10px; vertica
   <div class="row"><button class="tbtn" type="button" id="welcome-go">Take the tour</button><button class="linkbtn" type="button" id="welcome-no">Not now</button></div>
   <button class="x" type="button" id="welcome-x" aria-label="Close">×</button>
 </div>
+<button type="button" id="ask-open" aria-controls="chat" aria-expanded="false"><span>Ask Çelik</span><img class="face" src="assets/celik.png" alt=""></button>
+<aside id="chat" aria-labelledby="chat-title" hidden>
+  <div class="chat-head"><img class="face" src="assets/celik.png" alt=""><div><h2 id="chat-title">Çelik</h2><p>AI assistant for dealer receivables</p></div><button class="linkbtn" type="button" id="chat-new">New chat</button><button type="button" id="chat-x" aria-label="Close chat">×</button></div>
+  <div id="chat-log" role="log" aria-live="polite"></div>
+  <form id="chat-form"><label for="chat-in">Message Çelik</label><input id="chat-in" autocomplete="off" maxlength="1000"><button class="tbtn" id="chat-send">Send</button></form>
+</aside>
 <div id="tour-block" hidden></div>
 <div id="tour-spot" hidden></div>
 <div id="tour" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-text" hidden>
@@ -1674,5 +1720,56 @@ if (!seen && !wantTour && !/nowelcome/.test(location.search)) setTimeout(() => {
 document.getElementById("welcome-go").onclick = () => { hideWelcome(true); startTour(); };
 document.getElementById("welcome-no").onclick = document.getElementById("welcome-x").onclick = () => hideWelcome(true);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !welcome.hidden) hideWelcome(true); });
+// ---------- phase 3: chat panel (agent/server.js answers; the API key stays on the server) ----------
+const CHAT_API = "/api/chat";
+const EXAMPLES = ["Which dealers have the highest chance of going 90+ days overdue in the next 3 months?", "Why is the risk of D088 high?", "How many dealers are above the threshold, and how much do they owe?", "What if D088 pays ₺50M now?"];
+const TOOL_NAME = { list_dealers: "Filtered and ranked the dealer list", get_dealer: "Looked up one dealer", what_if: "Ran the risk model on a what-if case", portfolio_summary: "Added up the portfolio", model_info: "Read the model's test results and definitions" };
+const chat = document.getElementById("chat"), chatLog = document.getElementById("chat-log"), chatIn = document.getElementById("chat-in"), chatSend = document.getElementById("chat-send"), askOpen = document.getElementById("ask-open");
+let turns = [], chatRun = 0;
+const say = (cls, html) => { const el = document.createElement("div"); el.className = `msg ${cls}`; el.innerHTML = html; chatLog.append(el); chatLog.scrollTop = chatLog.scrollHeight; return el; };
+const linkIds = s => esc(s).replace(/\bD\d{3}\b/g, id => D.dealers.some(d => d.dealer_id === id) ? `<button type="button" class="dl" data-dealer="${id}">${id}</button>` : id);
+const srcHtml = list => list.length ? `<div class="src"><p>Where the numbers come from</p>${list.map(s => `<details><summary>${esc(TOOL_NAME[s.tool] || s.tool)}${s.month ? ` · ${mLabel(D.months.indexOf(s.month), true)}` : ""}</summary><div>${esc(s.source)}</div><pre>${esc(`${s.tool}(${JSON.stringify(s.input)})\n${JSON.stringify(s.result, null, 1)}`)}</pre></details>`).join("")}</div>`
+  : `<div class="src"><p>No data was used for this answer</p></div>`;
+function newChat() {
+  turns = []; chatRun++; chatLog.innerHTML = ""; chatIn.value = ""; chatSend.disabled = false;
+  say("a", "Hi, I'm Çelik! Ask me about your dealers, their overdue debt and risk scores, or what would happen if one of them paid. I look at all 140 dealers, whatever filters are set on the page.");
+  const box = document.createElement("div"); box.className = "chat-try";
+  box.innerHTML = EXAMPLES.map(q => `<button type="button">${esc(q)}</button>`).join("");
+  box.querySelectorAll("button").forEach((b, k) => b.onclick = () => sendQ(EXAMPLES[k]));
+  chatLog.append(box);
+}
+async function sendQ(q) {
+  if (chatSend.disabled) return;
+  const run = chatRun, wait = (say("q", esc(q)), say("wait", "Çelik is checking the data…"));
+  chatSend.disabled = true; chatIn.value = "";
+  // an answer always follows its question, so the last 6 exchanges plus this question start with a question
+  const messages = [...turns.slice(-12), { role: "user", content: q }];
+  let r, body = {};
+  try {
+    r = await fetch(CHAT_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages }) });
+    body = await r.json();
+  } catch (e) { body = { error: "I can only answer in the hosted dashboard, and I cannot reach my server from here." }; }
+  if (run !== chatRun) return;          // "New chat" was pressed meanwhile
+  wait.remove(); chatSend.disabled = false;
+  if (r && r.ok && body.answer) {
+    turns.push({ role: "user", content: q }, { role: "assistant", content: body.answer });
+    say("a", linkIds(body.answer) + srcHtml(body.sources));
+  } else {
+    say("err", esc(body.error || "Something went wrong. Try again."));
+    chatIn.value = q;
+  }
+  chatIn.focus();
+}
+document.getElementById("chat-form").onsubmit = e => {
+  e.preventDefault();
+  const v = chatIn.value.trim(); if (v) sendQ(v);
+};
+const showChat = on => { chat.hidden = !on; askOpen.hidden = on; askOpen.setAttribute("aria-expanded", on); (on ? chatIn : askOpen).focus(); };
+askOpen.onclick = () => { hideWelcome(); showChat(true); };
+document.getElementById("chat-x").onclick = () => showChat(false);
+document.getElementById("chat-new").onclick = () => { newChat(); chatIn.focus(); };
+chat.addEventListener("keydown", e => { if (e.key === "Escape") showChat(false); });
+chatLog.addEventListener("click", e => { const id = e.target.dataset.dealer; if (id) { goDealer(D.dealers.findIndex(d => d.dealer_id === id)); if (innerWidth < 900) showChat(false); } });
+newChat();
 })();
 </script>

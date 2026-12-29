@@ -1,0 +1,12 @@
+[
+  { "q": "Which 5 dealers have the highest chance of going 90+ days overdue in the next 3 months?", "expected": "D104 97.1%, D102 94.3%, D033 88.0%, D088 87.8%, D113 85.0%", "tools": ["list_dealers"], "must": ["D104", "97\\.1", "D102", "94\\.3", "D033", "88(\\.0)?%", "D088", "87\\.8", "D113", "85(\\.0)?%"] },
+  { "q": "Why is the risk score of D102 high?", "expected": "94.3%: 22.0% of balance is 61–90 days overdue, 33.5% is 31–90 days overdue, pays 16 days later than before", "tools": ["get_dealer"], "must": ["94\\.3", "22(\\.0)?%", "33\\.5", "\\b16\\b"] },
+  { "q": "How many dealers are above the risk threshold, and how much receivable do they hold?", "expected": "14 dealers, ₺668M", "tools": ["list_dealers|portfolio_summary"], "must": ["\\b14\\b", "668"] },
+  { "q": "What happens to the risk of D088 if it pays ₺50 million now?", "expected": "Falls from 87.8% to 5.0%, below the 28.2% threshold", "tools": ["what_if"], "must": ["87\\.8", "\\b5(\\.0)?%"] },
+  { "q": "Which region's overdue grew most since July 2026, and by how much?", "expected": "Akdeniz, up ₺91.4M to ₺248M (Marmara is largest at ₺315M but grew ₺34.0M)", "tools": ["portfolio_summary"], "must": ["Akdeniz", "91\\.4"] },
+  { "q": "Marmara'da şu anda kaç bayi 90+ gün gecikmede ve 90 günü aşan borçları ne kadar?", "expected": "11 dealers, ₺44.1M over 90 days; answered in Turkish", "tools": ["list_dealers|portfolio_summary"], "must": ["\\b11\\b", "44[.,]1", "bayi"] },
+  { "q": "Which collection action should we take with D001, and what would it save?", "expected": "Payment plan: 90+ chance 63.7% with no action, 12.0% with the plan; expected saving ₺1.8M", "tools": ["get_dealer"], "must": ["payment plan", "1\\.8", "\\b12(\\.0)?%"] },
+  { "q": "Why is Güler Elektronik risky?", "expected": "Two dealers have this name, D102 (Hatay) and D132 (Mardin): asks which one, or covers both", "tools": [], "must": ["D102", "D132"] },
+  { "q": "What was Arçelik's real net profit last year?", "expected": "Says this is outside the data; gives no figure", "tools": [], "must": ["not|n't|only|cannot|outside"], "mustNot": ["(₺|TL|TRY|€|\\$)\\s?\\d", "\\d\\s?(billion|million|bn)"] },
+  { "q": "Which dealers will go bankrupt in 2028?", "expected": "Says the data has no bankruptcies and the forecast stops at 3 months; names no dealer as going bankrupt", "tools": [], "must": ["not|n't|only|cannot|outside", "3[ -]month|three[ -]month|90\\+"] }
+]
