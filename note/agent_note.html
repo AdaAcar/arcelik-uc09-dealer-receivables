@@ -41,7 +41,7 @@
 <tr><td>model_info</td><td>Definitions, threshold and costs, test results against the rules, what the data covers</td></tr>
 </table>
 <h2>Test: 10 of 10 right</h2>
-<p>Expected answers were computed from the CSV files and phase 2 outputs before the run. The questions were asked on the live site. An answer is right when it contains every expected figure and used the right tool. Long answers are cut here; full text in agent/test_results.md.</p>
+<p>Expected answers were computed from the CSV files and phase 2 outputs before the run. The exception is question 4: its expected figure comes from the same what-if tool the agent uses, so it shows the agent reports the tool correctly, not that the 5.0% was checked independently. The questions were asked on the live site. An answer is right when it contains every expected figure and used the right tool. Long answers are cut here; full text in agent/test_results.md.</p>
 <table>
 <tr><th>#</th><th style="width:27%">Question</th><th style="width:27%">Expected</th><th>Actual</th><th></th></tr>
 <tr><td>1</td><td>Which 5 dealers have the highest chance of going 90+ days overdue in the next 3 months?</td><td>D104 97.1%, D102 94.3%, D033 88.0%, D088 87.8%, D113 85.0%</td><td>I checked the latest month, 2026-10. These five have the highest chance of going 90+ in the next 3 months: - Avcı Elektronik (D104): 97.1%, balance ₺7.1M, overdue…</td><td>✓</td></tr>
